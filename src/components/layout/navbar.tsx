@@ -58,14 +58,14 @@ export function Navbar() {
           <Button
             variant="ghost"
             nativeButton={false}
-            render={<Link href="#join" />}
+            render={<Link href="/login" />}
           >
             Sign In
           </Button>
           <Button
             className="px-4 font-semibold"
             nativeButton={false}
-            render={<Link href="#join" />}
+            render={<Link href="/signup" />}
           >
             Join Now
             <ArrowRight className="size-4" />
@@ -111,7 +111,7 @@ export function Navbar() {
                   className="w-full"
                   nativeButton={false}
                   render={
-                    <Link href="#join" onClick={() => setMobileOpen(false)} />
+                    <Link href="/login" onClick={() => setMobileOpen(false)} />
                   }
                 >
                   Sign In
@@ -120,7 +120,7 @@ export function Navbar() {
                   className="w-full font-semibold"
                   nativeButton={false}
                   render={
-                    <Link href="#join" onClick={() => setMobileOpen(false)} />
+                    <Link href="/signup" onClick={() => setMobileOpen(false)} />
                   }
                 >
                   Join Now

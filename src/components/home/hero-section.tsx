@@ -58,7 +58,7 @@ export function HeroSection() {
               size="lg"
               className="h-11 px-6 text-sm font-semibold"
               nativeButton={false}
-              render={<Link href="#join" />}
+              render={<Link href="/signup" />}
             >
               Start Earning Today
               <ArrowRight className="size-4" />
