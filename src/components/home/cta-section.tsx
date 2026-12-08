@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FadeIn } from "@/components/animations/fade-in";
@@ -56,7 +57,12 @@ export function CtaSection() {
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <Button size="lg" className="h-11 px-7 text-sm font-semibold">
+                <Button
+                  size="lg"
+                  className="h-11 px-7 text-sm font-semibold"
+                  nativeButton={false}
+                  render={<Link href="/signup" />}
+                >
                   Create Free Account
                   <ArrowRight className="size-4" />
                 </Button>

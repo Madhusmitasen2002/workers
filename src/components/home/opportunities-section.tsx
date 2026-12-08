@@ -275,7 +275,7 @@ export function OpportunitiesSection() {
         {/* Bottom Centered Pill CTA */}
         <FadeIn className="mt-10 flex justify-center">
           <Link
-            href="#join"
+            href="/signup"
             className="inline-flex items-center gap-2 rounded-full border border-primary/70 bg-transparent px-7 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
           >
             Start Earning Today
