@@ -1,21 +1,22 @@
 import React, { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { headers } from 'next/headers'
-import { redirect } from 'next/navigation'
 import {
+  ArrowRight,
   Briefcase,
   CheckCircle2,
+  CreditCard,
   IndianRupee,
   Mail,
   MapPin,
   Phone,
+  ShieldCheck,
   User as UserIcon,
   Zap,
 } from 'lucide-react'
-import { auth } from '@/lib/auth'
+import { requireAuth } from '@/lib/auth-guard'
 import { Button } from '@/components/ui/button'
-import { SignOutButton } from '@/components/auth/sign-out-button'
+import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 
 export const metadata: Metadata = {
   title: 'Dashboard — AiPay Workspace',
@@ -23,15 +24,9 @@ export const metadata: Metadata = {
 }
 
 async function DashboardContent() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
-
-  if (!session) {
-    redirect('/login')
-  }
-
+  const session = await requireAuth()
   const { user } = session
+
   const fullAddress = [
     user.addressLine1,
     user.addressLine2,
@@ -43,57 +38,48 @@ async function DashboardContent() {
     .join(', ')
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-              <IndianRupee className="size-4 stroke-[2.5]" />
-            </span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                AiPay
-              </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Workspace
-              </span>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <span className="hidden text-sm font-medium text-muted-foreground sm:inline">
-              {user.email}
-            </span>
-            <SignOutButton />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12 space-y-8">
+    <DashboardShell user={user}>
+      <div className="space-y-8">
         {/* Welcome Banner */}
         <section className="rounded-2xl border border-border bg-secondary p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-1.5">
-                Worker Dashboard
+                {user.role === 'admin' ? 'Admin & Worker Dashboard' : 'Worker Dashboard'}
               </p>
               <h1 className="font-slab text-distressed text-3xl sm:text-4xl font-black tracking-tight text-foreground">
                 Welcome, {user.name}
               </h1>
               <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-xl">
-                Your AiPay Workspace profile is active. Browse verified shifts around your schedule and get instant UPI payouts.
+                {user.profileCompleted
+                  ? 'Your profile is complete. Browse verified shifts around your schedule and get instant UPI payouts.'
+                  : 'Complete your 3-part worker profile to unlock shift matching and instant UPI payouts.'}
               </p>
             </div>
-            <Button
-              size="lg"
-              className="h-11 px-5 font-semibold shrink-0"
-              nativeButton={false}
-              render={<Link href="/#opportunities" />}
-            >
-              Browse Shifts
-            </Button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Button
+                size="lg"
+                variant={user.profileCompleted ? 'outline' : 'default'}
+                className="h-11 px-5 font-semibold"
+                nativeButton={false}
+                render={<Link href="/dashboard/profile" />}
+              >
+                {user.profileCompleted ? 'Edit Profile' : 'Complete Profile'}
+                <ArrowRight className="size-4" />
+              </Button>
+              {user.role === 'admin' && (
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-11 px-5 font-semibold border-primary/40 text-primary hover:bg-primary/10"
+                  nativeButton={false}
+                  render={<Link href="/admin" />}
+                >
+                  <ShieldCheck className="size-4" />
+                  Admin Panel
+                </Button>
+              )}
+            </div>
           </div>
         </section>
 
@@ -137,16 +123,24 @@ async function DashboardContent() {
             </p>
             <p className="mt-1 text-xs text-muted-foreground flex items-center gap-1.5">
               <CheckCircle2 className="size-3.5 text-[#4D7C4F]" />
-              Same-day UPI settlement ready
+              {user.upiId ? `Linked to ${user.upiId}` : 'Add UPI ID in your profile'}
             </p>
           </div>
         </section>
 
         {/* Worker Profile Details */}
         <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <h2 className="font-slab text-2xl font-black text-foreground mb-5">
-            Your Profile Details
-          </h2>
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="font-slab text-2xl font-black text-foreground">
+              Your Profile Details
+            </h2>
+            <Link
+              href="/dashboard/profile"
+              className="text-sm font-semibold text-primary hover:underline underline-offset-4"
+            >
+              Update in 3 parts →
+            </Link>
+          </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="flex items-start gap-3">
@@ -155,10 +149,13 @@ async function DashboardContent() {
               </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Full Name
+                  Full Name &amp; Role
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-foreground">
-                  {user.name}
+                  {user.name}{' '}
+                  <span className="ml-1.5 rounded-full bg-secondary px-2 py-0.5 text-[11px] uppercase text-muted-foreground">
+                    {user.role}
+                  </span>
                 </p>
               </div>
             </div>
@@ -193,6 +190,22 @@ async function DashboardContent() {
 
             <div className="flex items-start gap-3">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                <Briefcase className="size-4" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Work Category &amp; Shift
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-foreground capitalize">
+                  {[user.workCategory, user.shiftPreference ? `${user.shiftPreference} shift` : null]
+                    .filter(Boolean)
+                    .join(' • ') || 'Not set'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                 <MapPin className="size-4" />
               </span>
               <div>
@@ -204,10 +217,24 @@ async function DashboardContent() {
                 </p>
               </div>
             </div>
+
+            <div className="flex items-start gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                <CreditCard className="size-4" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  UPI ID
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-foreground">
+                  {user.upiId || 'Not added yet'}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
-      </main>
-    </div>
+      </div>
+    </DashboardShell>
   )
 }
 

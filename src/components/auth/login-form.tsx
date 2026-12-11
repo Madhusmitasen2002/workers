@@ -32,7 +32,7 @@ export function LoginForm() {
   })
 
   const onSubmit = async (data: LoginInput) => {
-    const { error } = await authClient.signIn.email({
+    const { data: authData, error } = await authClient.signIn.email({
       email: data.email,
       password: data.password,
       rememberMe: data.rememberMe,
@@ -45,7 +45,8 @@ export function LoginForm() {
       return
     }
 
-    router.push('/dashboard')
+    const role = (authData?.user as { role?: string } | undefined)?.role
+    router.push(role === 'admin' ? '/admin' : '/dashboard')
     router.refresh()
   }
 

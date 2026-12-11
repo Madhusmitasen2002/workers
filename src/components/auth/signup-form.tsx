@@ -8,8 +8,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { authClient } from '@/lib/auth-client'
-import { signupSchema, type SignUpInput } from '@/lib/validators/auth'
+import {
+  SHIFT_PREFERENCES,
+  WORK_CATEGORIES,
+  signupSchema,
+  type SignUpInput,
+} from '@/lib/validators/auth'
 import { AuthInput } from './auth-input'
+import { AuthSelect } from './auth-select'
 
 /** Client-side registration form powered by React Hook Form, Zod, and Better Auth. */
 export function SignUpForm() {
@@ -27,6 +33,8 @@ export function SignUpForm() {
       name: '',
       email: '',
       phoneNumber: '',
+      workCategory: '',
+      shiftPreference: '',
       addressLine1: '',
       addressLine2: '',
       city: '',
@@ -44,6 +52,8 @@ export function SignUpForm() {
       email: data.email,
       password: data.password,
       phoneNumber: data.phoneNumber,
+      workCategory: data.workCategory,
+      shiftPreference: data.shiftPreference,
       addressLine1: data.addressLine1,
       addressLine2: data.addressLine2 || '',
       city: data.city,
@@ -99,6 +109,26 @@ export function SignUpForm() {
           autoComplete="tel"
           error={errors.phoneNumber?.message}
           {...register('phoneNumber')}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <AuthSelect
+          id="workCategory"
+          label="Work Category"
+          options={WORK_CATEGORIES}
+          placeholder="Select category"
+          error={errors.workCategory?.message}
+          {...register('workCategory')}
+        />
+
+        <AuthSelect
+          id="shiftPreference"
+          label="Preferred Shift"
+          options={SHIFT_PREFERENCES}
+          placeholder="Select shift"
+          error={errors.shiftPreference?.message}
+          {...register('shiftPreference')}
         />
       </div>
 
