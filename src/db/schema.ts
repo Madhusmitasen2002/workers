@@ -6,12 +6,23 @@ export const user = pgTable('user', {
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').default(false).notNull(),
   image: text('image'),
+  /** Authorization role: 'worker' (default) or 'admin'. */
+  role: text('role').default('worker').notNull(),
   phoneNumber: text('phone_number'),
+  workCategory: text('work_category'),
+  shiftPreference: text('shift_preference'),
+  dateOfBirth: text('date_of_birth'),
+  experienceYears: text('experience_years'),
+  bio: text('bio'),
   addressLine1: text('address_line_1'),
   addressLine2: text('address_line_2'),
   city: text('city'),
   state: text('state'),
   postalCode: text('postal_code'),
+  emergencyContactName: text('emergency_contact_name'),
+  emergencyContactPhone: text('emergency_contact_phone'),
+  upiId: text('upi_id'),
+  profileCompleted: boolean('profile_completed').default(false).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at')
     .defaultNow()
@@ -71,3 +82,4 @@ export const verification = pgTable('verification', {
 
 export type User = typeof user.$inferSelect
 export type NewUser = typeof user.$inferInsert
+export type UserRole = 'worker' | 'admin'

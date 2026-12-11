@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, IndianRupee, Menu, X } from "lucide-react";
+import { ArrowRight, IndianRupee, LayoutDashboard, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/auth-client";
 import type { NavItem } from "@/types";
 
 const navItems: NavItem[] = [
@@ -16,6 +17,11 @@ const navItems: NavItem[] = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { data: session } = useSession();
+  const dashboardHref =
+    (session?.user as { role?: string } | undefined)?.role === "admin"
+      ? "/admin"
+      : "/dashboard";
 
   return (
     <motion.header
@@ -55,21 +61,34 @@ export function Navbar() {
 
         {/* Desktop CTAs */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button
-            variant="ghost"
-            nativeButton={false}
-            render={<Link href="/login" />}
-          >
-            Sign In
-          </Button>
-          <Button
-            className="px-4 font-semibold"
-            nativeButton={false}
-            render={<Link href="/signup" />}
-          >
-            Join Now
-            <ArrowRight className="size-4" />
-          </Button>
+          {session?.user ? (
+            <Button
+              className="px-4 font-semibold"
+              nativeButton={false}
+              render={<Link href={dashboardHref} />}
+            >
+              <LayoutDashboard className="size-4" />
+              Dashboard
+            </Button>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                nativeButton={false}
+                render={<Link href="/login" />}
+              >
+                Sign In
+              </Button>
+              <Button
+                className="px-4 font-semibold"
+                nativeButton={false}
+                render={<Link href="/signup" />}
+              >
+                Join Now
+                <ArrowRight className="size-4" />
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -106,26 +125,50 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  nativeButton={false}
-                  render={
-                    <Link href="/login" onClick={() => setMobileOpen(false)} />
-                  }
-                >
-                  Sign In
-                </Button>
-                <Button
-                  className="w-full font-semibold"
-                  nativeButton={false}
-                  render={
-                    <Link href="/signup" onClick={() => setMobileOpen(false)} />
-                  }
-                >
-                  Join Now
-                  <ArrowRight className="size-4" />
-                </Button>
+                {session?.user ? (
+                  <Button
+                    className="w-full font-semibold"
+                    nativeButton={false}
+                    render={
+                      <Link
+                        href={dashboardHref}
+                        onClick={() => setMobileOpen(false)}
+                      />
+                    }
+                  >
+                    <LayoutDashboard className="size-4" />
+                    Dashboard
+                  </Button>
+                ) : (
+                  <>
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href="/login"
+                          onClick={() => setMobileOpen(false)}
+                        />
+                      }
+                    >
+                      Sign In
+                    </Button>
+                    <Button
+                      className="w-full font-semibold"
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href="/signup"
+                          onClick={() => setMobileOpen(false)}
+                        />
+                      }
+                    >
+                      Join Now
+                      <ArrowRight className="size-4" />
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

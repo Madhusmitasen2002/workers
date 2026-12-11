@@ -32,7 +32,39 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
+      role: {
+        type: 'string',
+        required: false,
+        defaultValue: 'worker',
+        /** Prevent clients from self-assigning admin role during sign-up. */
+        input: false,
+      },
       phoneNumber: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      workCategory: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      shiftPreference: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      dateOfBirth: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      experienceYears: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      bio: {
         type: 'string',
         required: false,
         input: true,
@@ -61,6 +93,27 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
         input: true,
+      },
+      emergencyContactName: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      emergencyContactPhone: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      upiId: {
+        type: 'string',
+        required: false,
+        input: true,
+      },
+      profileCompleted: {
+        type: 'boolean',
+        required: false,
+        defaultValue: false,
+        input: false,
       },
     },
   },
