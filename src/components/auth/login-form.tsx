@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button'
 import { authClient } from '@/lib/auth-client'
 import { loginSchema, type LoginInput } from '@/lib/validators/auth'
 import { AuthInput } from './auth-input'
-import { GoogleAuthButton } from './google-auth-button'
 
 /** Client-side sign-in form powered by React Hook Form, Zod, and Better Auth. */
 export function LoginForm() {
@@ -51,8 +50,7 @@ export function LoginForm() {
   }
 
   return (
-    <>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         {errors.root?.message && (
           <div className="p-3 rounded-lg bg-destructive/10 border-l-4 border-destructive text-destructive text-sm font-medium">
             {errors.root.message}
@@ -114,8 +112,5 @@ export function LoginForm() {
           {!isSubmitting && <ArrowRight className="size-4" />}
         </Button>
       </form>
-
-      <GoogleAuthButton />
-    </>
   )
 }

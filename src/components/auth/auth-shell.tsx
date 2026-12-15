@@ -59,7 +59,7 @@ export function AuthShell({
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                AiPay
+                Kaam Pay
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 Workspace
@@ -94,7 +94,7 @@ export function AuthShell({
         <div className="relative z-10 mt-auto pt-2 flex justify-center">
           <Image
             src="/images/auth-workers-training.png"
-            alt="AiPay Workspace workers training and collaborating on shifts"
+            alt="Kaam Pay Workspace workers training and collaborating on shifts"
             width={1055}
             height={737}
             priority
@@ -113,7 +113,7 @@ export function AuthShell({
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="font-slab text-distressed text-xl font-black tracking-tight text-primary">
-                AiPay
+                Kaam Pay
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 Workspace

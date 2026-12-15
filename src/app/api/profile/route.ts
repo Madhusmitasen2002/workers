@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm'
 import { NextResponse } from 'next/server'
 import { db } from '@/db'
 import { user } from '@/db/schema'
+import { auth } from '@/lib/auth'
 import { requireApiSession } from '@/lib/auth-guard'
 import { profileUpdateSchema } from '@/lib/validators/profile'
 
@@ -76,14 +77,21 @@ export async function PATCH(request: Request) {
   }
 
   const completed = isProfileComplete(updated)
+  let responseUser = updated
   if (updated.profileCompleted !== completed) {
     const [finalUser] = await db
       .update(user)
       .set({ profileCompleted: completed })
       .where(eq(user.id, session.user.id))
       .returning()
-    return NextResponse.json({ user: finalUser })
+    responseUser = finalUser
   }
 
-  return NextResponse.json({ user: updated })
+  // Refresh Better Auth's cookie cache so updated profile fields are reflected immediately.
+  await auth.api.getSession({
+    headers: request.headers,
+    query: { disableCookieCache: true },
+  })
+
+  return NextResponse.json({ user: responseUser })
 }

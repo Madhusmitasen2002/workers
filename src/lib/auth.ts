@@ -30,6 +30,12 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
   },
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 60 * 5,
+    },
+  },
   user: {
     additionalFields: {
       role: {

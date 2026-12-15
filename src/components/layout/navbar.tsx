@@ -38,7 +38,7 @@ export function Navbar() {
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-              AiPay
+              Kaam Pay
             </span>
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Workspace

@@ -1,20 +1,18 @@
 import { z } from 'zod'
 
 export const WORK_CATEGORIES = [
-  { value: 'warehouse', label: 'Warehouse & Logistics' },
-  { value: 'delivery', label: 'Delivery & Last-Mile' },
-  { value: 'hospitality', label: 'Hospitality & Kitchen' },
-  { value: 'technician', label: 'Technician & Maintenance' },
-  { value: 'cleaning', label: 'Cleaning & Facility Care' },
-  { value: 'helper', label: 'General Helper & Retail' },
+  { value: 'construction', label: 'Construction & Labour' },
+  { value: 'delivery', label: 'Delivery & Logistics' },
+  { value: 'hospitality', label: 'Service Staff (Hospitality)' },
+  { value: 'technician', label: 'Technician (Repair & Setup)' },
+  { value: 'cleaning', label: 'Cleaning & Maintenance' },
+  { value: 'other', label: 'Other' },
 ] as const
 
 export const SHIFT_PREFERENCES = [
-  { value: 'morning', label: 'Morning (6 AM – 2 PM)' },
-  { value: 'afternoon', label: 'Afternoon (12 PM – 8 PM)' },
-  { value: 'evening', label: 'Evening (4 PM – 11 PM)' },
-  { value: 'night', label: 'Night Shift' },
-  { value: 'flexible', label: 'Flexible / Any Shift' },
+  { value: 'day', label: 'Day Shift', hours: '(6AM – 12PM)' },
+  { value: 'evening', label: 'Evening Shift', hours: '(12PM – 6PM)' },
+  { value: 'night', label: 'Night Shift', hours: '(6PM – 12AM)' },
 ] as const
 
 export const EXPERIENCE_OPTIONS = [
@@ -22,6 +20,45 @@ export const EXPERIENCE_OPTIONS = [
   { value: '1-3', label: '1 – 3 years' },
   { value: '3-5', label: '3 – 5 years' },
   { value: '5+', label: '5+ years' },
+] as const
+
+export const INDIAN_STATES = [
+  'Andaman and Nicobar Islands',
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chandigarh',
+  'Chhattisgarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Delhi',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jammu and Kashmir',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Ladakh',
+  'Lakshadweep',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Puducherry',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
 ] as const
 
 export const loginSchema = z.object({
@@ -57,6 +94,7 @@ export const signupSchema = z
       .string()
       .trim()
       .min(1, 'Please select your preferred shift'),
+    experienceYears: z.string().trim().optional(),
     addressLine1: z
       .string()
       .trim()
