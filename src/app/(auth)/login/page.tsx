@@ -4,9 +4,9 @@ import { AuthShell } from '@/components/auth/auth-shell'
 import { LoginForm } from '@/components/auth/login-form'
 
 export const metadata: Metadata = {
-  title: 'Sign In — AiPay Workspace',
+  title: 'Sign In — Kaam Pay Workspace',
   description:
-    'Sign in to browse verified shifts, track your earnings, and manage your schedule on AiPay Workspace.',
+    'Sign in to browse verified shifts, track your earnings, and manage your schedule on Kaam Pay Workspace.',
 }
 
 export default function SignInPage() {
@@ -15,7 +15,7 @@ export default function SignInPage() {
       panelTitle={
         <>
           Welcome back to{' '}
-          <span className="text-primary">AiPay Workspace</span>
+          <span className="text-primary">Kaam Pay Workspace</span>
         </>
       }
       panelDescription="Sign in to browse verified shifts, track your earnings, and manage your schedule—all in one place."

@@ -4,14 +4,13 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Briefcase,
   ChevronRight,
-  Home,
   IndianRupee,
   LayoutDashboard,
   Menu,
   ShieldCheck,
   UserCog,
+  Users,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -29,49 +28,55 @@ export interface SidebarUser {
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return 'AW'
+  if (parts.length === 0) return 'KP'
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
 }
 
-/** Customized workspace sidebar with profile card, round completion status bar, and role-aware navigation. */
+/** Customized workspace sidebar: worker mode shows profile completion ring; admin mode shows admin overview & users nav. */
 export function DashboardSidebar({ user }: { user: SidebarUser }) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const initials = getInitials(user.name)
+  const isAdmin = user.role === 'admin'
   const isComplete = user.profilePercentage === 100
 
-  const navLinks = [
-    {
-      label: 'Overview',
-      href: '/dashboard',
-      icon: LayoutDashboard,
-      active: pathname === '/dashboard',
-    },
-    {
-      label: 'Profile Setup',
-      href: '/dashboard/profile',
-      icon: UserCog,
-      active: pathname.startsWith('/dashboard/profile'),
-      badge: `${user.completedParts}/3`,
-    },
-    ...(user.role === 'admin'
-      ? [
-          {
-            label: 'Admin Directory',
-            href: '/admin',
-            icon: ShieldCheck,
-            active: pathname.startsWith('/admin'),
-          },
-        ]
-      : []),
-    {
-      label: 'Browse Shifts',
-      href: '/#opportunities',
-      icon: Briefcase,
-      active: false,
-    },
-  ]
+  const navLinks: Array<{
+    label: string
+    href: string
+    icon: typeof LayoutDashboard
+    active: boolean
+    badge?: string
+  }> = isAdmin
+    ? [
+        {
+          label: 'Overview',
+          href: '/admin',
+          icon: LayoutDashboard,
+          active: pathname === '/admin',
+        },
+        {
+          label: 'All Users',
+          href: '/admin/users',
+          icon: Users,
+          active: pathname.startsWith('/admin/users'),
+        },
+      ]
+    : [
+        {
+          label: 'Overview',
+          href: '/dashboard',
+          icon: LayoutDashboard,
+          active: pathname === '/dashboard',
+        },
+        {
+          label: 'Profile Setup',
+          href: '/dashboard/profile',
+          icon: UserCog,
+          active: pathname.startsWith('/dashboard/profile'),
+          badge: `${user.completedParts}/3`,
+        },
+      ]
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-sidebar text-sidebar-foreground">
@@ -79,7 +84,7 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
         {/* Brand */}
         <div className="flex items-center justify-between">
           <Link
-            href="/"
+            href={isAdmin ? '/admin' : '/'}
             onClick={() => setMobileOpen(false)}
             className="group flex items-center gap-2.5"
           >
@@ -88,10 +93,10 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                AiPay
+                Kaam Pay
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Workspace
+                {isAdmin ? 'Admin' : 'Workspace'}
               </span>
             </div>
           </Link>
@@ -106,53 +111,67 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
           </button>
         </div>
 
-        {/* Profile Card with Round Completion Status Bar */}
-        <div className="rounded-2xl border border-sidebar-border bg-background p-4 shadow-2xs">
-          <div className="flex items-center gap-3.5">
-            <ProfileRing percentage={user.profilePercentage} initials={initials} />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <p className="truncate text-sm font-bold text-foreground">
-                  {user.name}
-                </p>
+        {/* Profile Card */}
+        {isAdmin ? (
+          <div className="rounded-2xl border border-sidebar-border bg-background p-4 shadow-2xs">
+            <div className="flex items-center gap-3.5">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary font-slab text-lg font-black">
+                {initials}
               </div>
-              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-              <span className="mt-1.5 inline-flex items-center rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-                {user.role}
-              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold text-foreground">{user.name}</p>
+                <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                  <ShieldCheck className="size-3" />
+                  Admin
+                </span>
+              </div>
             </div>
           </div>
+        ) : (
+          <div className="rounded-2xl border border-sidebar-border bg-background p-4 shadow-2xs">
+            <div className="flex items-center gap-3.5">
+              <ProfileRing percentage={user.profilePercentage} initials={initials} />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold text-foreground">{user.name}</p>
+                <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                <span className="mt-1.5 inline-flex items-center rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                  {user.role}
+                </span>
+              </div>
+            </div>
 
-          <div className="mt-4 pt-3 border-t border-border">
-            <div className="flex items-center justify-between text-xs mb-2">
-              <span className="font-semibold text-muted-foreground">
-                Profile Status
-              </span>
-              <span
-                className={cn(
-                  'font-bold',
-                  isComplete ? 'text-[#4D7C4F]' : 'text-primary'
-                )}
+            <div className="mt-4 pt-3 border-t border-border">
+              <div className="flex items-center justify-between text-xs mb-2">
+                <span className="font-semibold text-muted-foreground">
+                  Profile Status
+                </span>
+                <span
+                  className={cn(
+                    'font-bold',
+                    isComplete ? 'text-[#4D7C4F]' : 'text-primary'
+                  )}
+                >
+                  {isComplete ? 'Verified & Complete' : `${user.profilePercentage}% Complete`}
+                </span>
+              </div>
+
+              <Link
+                href="/dashboard/profile"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between rounded-lg bg-secondary px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                {isComplete ? 'Verified & Complete' : `${user.profilePercentage}% Complete`}
-              </span>
+                <span>{isComplete ? 'Customize Profile' : 'Complete 3-Part Profile'}</span>
+                <ChevronRight className="size-3.5" />
+              </Link>
             </div>
-
-            <Link
-              href="/dashboard/profile"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-lg bg-secondary px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              <span>{isComplete ? 'Customize Profile' : 'Complete 3-Part Profile'}</span>
-              <ChevronRight className="size-3.5" />
-            </Link>
           </div>
-        </div>
+        )}
 
         {/* Navigation */}
         <nav aria-label="Workspace Navigation" className="space-y-1.5">
           <p className="px-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-2">
-            Menu
+            {isAdmin ? 'Admin Menu' : 'Menu'}
           </p>
           {navLinks.map((item) => {
             const Icon = item.icon
@@ -191,15 +210,7 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
       </div>
 
       {/* Bottom Footer Actions */}
-      <div className="border-t border-sidebar-border p-4 space-y-2.5">
-        <Link
-          href="/"
-          onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
-        >
-          <Home className="size-4" />
-          Back to Home Page
-        </Link>
+      <div className="border-t border-sidebar-border p-4">
         <div className="px-1">
           <SignOutButton />
         </div>
@@ -211,19 +222,21 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
     <>
       {/* Mobile Top Bar */}
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-md lg:hidden">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href={isAdmin ? '/admin' : '/'} className="flex items-center gap-2">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <IndianRupee className="size-4 stroke-[2.5]" />
           </span>
           <span className="font-slab text-distressed text-xl font-black text-primary">
-            AiPay
+            Kaam Pay
           </span>
         </Link>
 
         <div className="flex items-center gap-2.5">
-          <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-bold text-primary">
-            {user.profilePercentage}%
-          </span>
+          {!isAdmin && (
+            <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-bold text-primary">
+              {user.profilePercentage}%
+            </span>
+          )}
           <button
             type="button"
             onClick={() => setMobileOpen(true)}

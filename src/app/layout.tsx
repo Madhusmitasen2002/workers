@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Rokkitt } from "next/font/google";
+import { Caveat, Geist, Geist_Mono, Rokkitt } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,17 +18,23 @@ const rokkitt = Rokkitt({
   weight: ["700", "800", "900"],
 });
 
+const caveat = Caveat({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "AiPay Workspace — Earn Extra Income",
+  title: "Kaam Pay Workspace — Earn Extra Income",
   description:
-    "Join AiPay Workspace to earn extra income with flexible shifts, verified tasks, and instant payouts.",
+    "Join Kaam Pay Workspace to earn extra income with flexible shifts, verified tasks, and instant payouts.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${rokkitt.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${rokkitt.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

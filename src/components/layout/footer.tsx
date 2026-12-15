@@ -64,7 +64,7 @@ export function Footer() {
               </span>
               <div className="flex items-baseline gap-1.5">
                 <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                  AiPay
+                  Kaam Pay
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   Workspace
@@ -97,7 +97,7 @@ export function Footer() {
             <div className="relative w-full max-w-[500px]">
               <Image
                 src="/images/aipay-journey.gif"
-                alt="2D hand-drawn animated journey of a worker using AiPay Workspace"
+                alt="2D hand-drawn animated journey of a worker using Kaam Pay Workspace"
                 width={800}
                 height={450}
                 unoptimized
@@ -109,7 +109,7 @@ export function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© 2026 AiPay Workspace. All rights reserved.</p>
+          <p>© 2026 Kaam Pay Workspace. All rights reserved.</p>
           <p>Hand-crafted for flexible earners across India.</p>
         </div>
       </div>
