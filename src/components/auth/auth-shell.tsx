@@ -19,7 +19,7 @@ interface AuthShellProps {
   panelTitle: React.ReactNode
   /** Supporting copy rendered below the headline on the left panel. */
   panelDescription: string
-  /** Optional list of feature highlights; defaults to core AiPay Workspace benefits. */
+  /** Optional list of feature highlights; defaults to core Kaam Pay Workspace benefits. */
   highlights?: HighlightItem[]
   /** Card heading above the form. */
   formTitle: string
@@ -28,7 +28,7 @@ interface AuthShellProps {
   children: React.ReactNode
 }
 
-/** Split-screen authentication shell using AiPay Workspace theme tokens and typography. */
+/** Split-screen authentication shell using Kaam Pay Workspace theme tokens and typography. */
 export function AuthShell({
   panelTitle,
   panelDescription,

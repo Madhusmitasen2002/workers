@@ -3,9 +3,9 @@ import crypto from 'node:crypto'
 import { Pool } from 'pg'
 import { hashPassword } from 'better-auth/crypto'
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@aipayworkspace.com'
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@kaampayworkspace.com'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@123456'
-const ADMIN_NAME = process.env.ADMIN_NAME || 'AiPay Admin'
+const ADMIN_NAME = process.env.ADMIN_NAME || 'Kaam Pay Admin'
 
 async function main() {
   if (!process.env.DATABASE_URL) {
