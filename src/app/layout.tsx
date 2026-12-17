@@ -25,9 +25,9 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Kaam Pay Workspace — Earn Extra Income",
+  title: "Kaam Pay — Earn Extra Income",
   description:
-    "Join Kaam Pay Workspace to earn extra income with flexible shifts, verified tasks, and instant payouts.",
+    "Join Kaam Pay to earn extra income with flexible shifts, verified tasks, and instant payouts.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

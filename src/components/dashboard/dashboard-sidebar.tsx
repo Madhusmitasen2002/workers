@@ -95,9 +95,11 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
               <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
                 Kaam Pay
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                {isAdmin ? 'Admin' : 'Workspace'}
-              </span>
+              {isAdmin && (
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Admin
+                </span>
+              )}
             </div>
           </Link>
 
@@ -169,7 +171,7 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
         )}
 
         {/* Navigation */}
-        <nav aria-label="Workspace Navigation" className="space-y-1.5">
+        <nav aria-label="Sidebar Navigation" className="space-y-1.5">
           <p className="px-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground mb-2">
             {isAdmin ? 'Admin Menu' : 'Menu'}
           </p>

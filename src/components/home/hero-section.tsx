@@ -39,7 +39,7 @@ export function HeroSection() {
         <div className="flex flex-col items-start gap-6 lg:col-span-6">
           <FadeIn delay={0.12}>
             <h1 className="font-slab text-distressed mb-4 origin-top-left scale-y-[1.18] text-4xl font-black leading-[1.04] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-              Join <span className="text-primary">Kaam Pay Workspace</span> to earn
+              Join <span className="text-primary">Kaam Pay</span> to earn
               extra income
             </h1>
           </FadeIn>
@@ -100,7 +100,7 @@ export function HeroSection() {
           <div className="relative w-full max-w-[620px]">
             <Image
               src="/images/hero-workers-clean.png"
-              alt="Kaam Pay Workspace workers earning extra side income"
+              alt="Kaam Pay workers earning extra side income"
               width={1024}
               height={765}
               priority

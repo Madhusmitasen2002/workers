@@ -51,14 +51,9 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
           <span className="flex size-9 items-center justify-center rounded-lg bg-[#D9531E] text-white shadow-sm transition-transform group-hover:scale-105">
             <IndianRupee className="size-4 stroke-[2.5]" />
           </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xl font-extrabold tracking-tight text-[#D9531E]">
-              Kaam Pay
-            </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A6F64]">
-              Workspace
-            </span>
-          </div>
+          <span className="text-xl font-extrabold tracking-tight text-[#D9531E]">
+            Kaam Pay
+          </span>
         </Link>
       </header>
 
@@ -68,7 +63,7 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
         <section className="lg:col-span-5 flex flex-col justify-between pt-2 lg:pt-5 lg:pr-2">
           <div>
             <h1 className="text-[2.15rem] sm:text-[2.5rem] font-extrabold leading-[1.12] tracking-tight text-[#2C2620]">
-              Join <span className="text-[#D9531E]">Kaam Pay Workspace</span>{' '}
+              Join <span className="text-[#D9531E]">Kaam Pay</span>{' '}
               to find work and earn income
             </h1>
 
@@ -111,7 +106,7 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
               <div className="relative w-64 shrink-0">
                 <Image
                   src="/images/register-worker.png"
-                  alt="Smiling Kaam Pay Workspace worker in safety vest"
+                  alt="Smiling Kaam Pay worker in safety vest"
                   width={689}
                   height={1060}
                   priority

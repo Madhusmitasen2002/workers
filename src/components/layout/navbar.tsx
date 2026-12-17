@@ -36,14 +36,9 @@ export function Navbar() {
           <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
             <IndianRupee className="size-4 stroke-[2.5]" />
           </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-              Kaam Pay
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Workspace
-            </span>
-          </div>
+          <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
+            Kaam Pay
+          </span>
         </Link>
 
         {/* Desktop Nav Links */}

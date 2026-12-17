@@ -13,7 +13,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       fallback={
         <div className="min-h-screen bg-background flex items-center justify-center">
           <p className="text-sm font-medium text-muted-foreground">
-            Loading admin workspace...
+            Loading admin panel...
           </p>
         </div>
       }

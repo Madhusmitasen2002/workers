@@ -48,7 +48,7 @@ export function CtaSection() {
 
               <h2 className="font-slab text-distressed mt-3 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
                 Ready to earn extra cash with{" "}
-                <span className="text-primary">Kaam Pay Workspace?</span>
+                <span className="text-primary">Kaam Pay?</span>
               </h2>
 
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -114,7 +114,7 @@ export function CtaSection() {
 
               <Image
                 src="/images/cta-worker.png"
-                alt="Smiling Kaam Pay Workspace worker giving thumbs up"
+                alt="Smiling Kaam Pay worker giving thumbs up"
                 width={846}
                 height={907}
                 className="relative z-10 h-auto w-full max-w-[320px] object-contain"

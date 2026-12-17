@@ -31,14 +31,14 @@ const faqs = [
   {
     icon: Zap,
     solid: true,
-    q: "How fast do I get paid on Kaam Pay Workspace?",
+    q: "How fast do I get paid on Kaam Pay?",
     a: "Earnings are settled immediately after shift sign-off and can be withdrawn anytime via UPI or bank transfer.",
   },
   {
     icon: BadgeIndianRupee,
     solid: false,
     q: "Is there any registration or platform fee?",
-    a: "No. Joining Kaam Pay Workspace is completely free for workers—you keep 100% of your displayed shift pay.",
+    a: "No. Joining Kaam Pay is completely free for workers—you keep 100% of your displayed shift pay.",
   },
   {
     icon: CalendarCheck,

@@ -17,7 +17,7 @@ import { SHIFT_PREFERENCES } from '@/lib/validators/auth'
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
-  title: 'Dashboard — Kaam Pay Workspace',
+  title: 'Dashboard — Kaam Pay',
   description: 'Manage your shifts, profile details, and instant UPI payouts.',
 }
 
@@ -189,7 +189,7 @@ function DashboardFallback() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
       <p className="text-sm font-medium text-muted-foreground">
-        Loading your workspace...
+        Loading your dashboard...
       </p>
     </div>
   )

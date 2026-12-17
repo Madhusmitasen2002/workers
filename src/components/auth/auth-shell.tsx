@@ -57,14 +57,9 @@ export function AuthShell({
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
               <IndianRupee className="size-4 stroke-[2.5]" />
             </span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                Kaam Pay
-              </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Workspace
-              </span>
-            </div>
+            <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
+              Kaam Pay
+            </span>
           </Link>
         </div>
 
@@ -94,7 +89,7 @@ export function AuthShell({
         <div className="relative z-10 mt-auto pt-2 flex justify-center">
           <Image
             src="/images/auth-workers-training.png"
-            alt="Kaam Pay Workspace workers training and collaborating on shifts"
+            alt="Kaam Pay workers training and collaborating on shifts"
             width={1055}
             height={737}
             priority
@@ -111,14 +106,9 @@ export function AuthShell({
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
               <IndianRupee className="size-4 stroke-[2.5]" />
             </span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-slab text-distressed text-xl font-black tracking-tight text-primary">
-                Kaam Pay
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Workspace
-              </span>
-            </div>
+            <span className="font-slab text-distressed text-xl font-black tracking-tight text-primary">
+              Kaam Pay
+            </span>
           </Link>
 
           <div className="bg-card text-card-foreground rounded-2xl shadow-sm p-8 sm:p-10 border border-border">

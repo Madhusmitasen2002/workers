@@ -210,7 +210,7 @@ export function OpportunitiesSection() {
 
             <Image
               src="/images/eligibility/team-sketch.png"
-              alt="Diverse Indian professionals eligible for Kaam Pay Workspace"
+              alt="Diverse Indian professionals eligible for Kaam Pay"
               width={1376}
               height={710}
               className="relative z-10 h-auto w-full max-w-[600px] object-contain"

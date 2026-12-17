@@ -10,7 +10,7 @@ import { UsersDirectory, type AdminUserRecord } from '@/components/admin/users-d
 
 export const metadata: Metadata = {
   title: 'All Users — Kaam Pay Admin',
-  description: 'Filter and inspect complete profiles of all registered Kaam Pay Workspace users.',
+  description: 'Filter and inspect complete profiles of all registered Kaam Pay users.',
 }
 
 async function AdminUsersContent() {

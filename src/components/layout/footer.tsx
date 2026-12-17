@@ -62,14 +62,9 @@ export function Footer() {
               <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
                 <IndianRupee className="size-4 stroke-[2.5]" />
               </span>
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                  Kaam Pay
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  Workspace
-                </span>
-              </div>
+              <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
+                Kaam Pay
+              </span>
             </Link>
 
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -97,7 +92,7 @@ export function Footer() {
             <div className="relative w-full max-w-[500px]">
               <Image
                 src="/images/kaam-pay-journey.gif"
-                alt="2D hand-drawn animated journey of a worker using Kaam Pay Workspace"
+                alt="2D hand-drawn animated journey of a worker using Kaam Pay"
                 width={800}
                 height={450}
                 unoptimized
@@ -109,7 +104,7 @@ export function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© 2026 Kaam Pay Workspace. All rights reserved.</p>
+          <p>© 2026 Kaam Pay. All rights reserved.</p>
           <p>Hand-crafted for flexible earners across India.</p>
         </div>
       </div>

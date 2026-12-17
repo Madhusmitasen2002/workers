@@ -682,7 +682,7 @@ export function SignUpForm() {
                 Welcome, {getValues('name')}!
               </h2>
               <p className="mt-2 text-sm text-[#5E564C] max-w-md mx-auto">
-                Your Kaam Pay Workspace account is ready. Head to your dashboard or finish adding your UPI ID and emergency contact.
+                Your Kaam Pay account is ready. Head to your dashboard or finish adding your UPI ID and emergency contact.
               </p>
             </div>
 
