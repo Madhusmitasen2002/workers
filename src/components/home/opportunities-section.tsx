@@ -10,46 +10,57 @@ const roles = [
   {
     title: "Chefs & Cooks",
     description: "Prepare quality food for kitchens, events, and cafes.",
+    image: "/images/eligibility/chef.png",
   },
   {
     title: "Delivery Partners",
     description: "Complete fast local deliveries on flexible routes.",
+    image: "/images/eligibility/delivery.png",
   },
   {
     title: "Warehouse Staff",
     description: "Handle packing, sorting, and dispatch shifts.",
+    image: "/images/eligibility/warehouse.png",
   },
   {
     title: "Electricians",
     description: "Take on verified installation and repair assignments.",
+    image: "/images/eligibility/electrician.png",
   },
   {
     title: "Plumbers",
     description: "Fix and maintain residential and commercial sites.",
+    image: "/images/eligibility/plumber.png",
   },
   {
     title: "Carpenters",
     description: "Build, assemble, and repair on your own schedule.",
+    image: "/images/eligibility/carpenter.png",
   },
   {
     title: "Cleaners",
     description: "Keep homes, offices, and venues spotless.",
+    image: "/images/eligibility/cleaner.png",
   },
   {
     title: "Drivers",
     description: "Earn steady income driving across your city.",
+    image: "/images/eligibility/driver.png",
   },
   {
     title: "Helpers & Laborers",
     description: "Support active local teams and event setups.",
+    image: "/images/eligibility/helper.png",
   },
   {
     title: "Technicians",
     description: "Install, troubleshoot, and maintain equipment.",
+    image: "/images/eligibility/technician.png",
   },
   {
     title: "Home Service Experts",
     description: "Accept on-demand visits near your location.",
+    image: "/images/eligibility/homeservice.png",
   },
 ];
 
@@ -123,20 +134,25 @@ export function OpportunitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.35, delay: Math.min(idx * 0.025, 0.22) }}
-              className="group rounded-2xl border border-border/80 bg-white/75 p-5 backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/95 hover:shadow-[0_12px_30px_rgba(91,76,245,0.08)]"
+              className="group flex items-center gap-4 rounded-2xl border border-border/80 bg-white/75 p-4 backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/95 hover:shadow-[0_12px_30px_rgba(91,76,245,0.08)]"
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold tracking-widest text-muted-foreground/80">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/40 transition-colors group-hover:bg-primary" />
+              <div className="relative size-14 shrink-0 overflow-hidden rounded-full bg-secondary ring-1 ring-primary/15">
+                <Image
+                  src={role.image}
+                  alt={role.title}
+                  width={112}
+                  height={112}
+                  className="size-full object-contain object-bottom pt-1"
+                />
               </div>
-              <h3 className="text-[15px] font-bold text-foreground">
-                {role.title}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                {role.description}
-              </p>
+              <div className="min-w-0">
+                <h3 className="text-[15px] font-bold text-foreground">
+                  {role.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {role.description}
+                </p>
+              </div>
             </motion.div>
           ))}
 
