@@ -11,19 +11,8 @@ export function CtaSection() {
   return (
     <section id="join" className="bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-[#FAF5EB] px-6 pt-10 shadow-sm sm:px-12 sm:pt-12 lg:px-16">
-          {/* Top-left & top-right halftone dots */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-8 top-6 hidden grid-cols-5 gap-2 sm:grid"
-          >
-            {Array.from({ length: 15 }).map((_, i) => (
-              <span
-                key={i}
-                className="size-1.5 rounded-full bg-foreground/20"
-              />
-            ))}
-          </div>
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 pt-10 shadow-sm sm:px-12 sm:pt-12 lg:px-16">
+          {/* Top-right halftone dots */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute right-8 top-6 hidden grid-cols-5 gap-2 sm:grid"
@@ -31,7 +20,7 @@ export function CtaSection() {
             {Array.from({ length: 15 }).map((_, i) => (
               <span
                 key={i}
-                className="size-1.5 rounded-full bg-[#E5A922]/75"
+                className="size-1.5 rounded-full bg-primary/45"
               />
             ))}
           </div>
@@ -46,9 +35,9 @@ export function CtaSection() {
                 <span className="h-px w-12 bg-primary/50" />
               </div>
 
-              <h2 className="font-slab text-distressed mt-3 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="font-extrabold tracking-tight mt-3 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
                 Ready to earn extra cash with{" "}
-                <span className="text-primary">Kaam Pay Workspace?</span>
+                <span className="text-dbc-gradient">DBC.AI?</span>
               </h2>
 
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -109,12 +98,12 @@ export function CtaSection() {
               {/* Golden circle backdrop */}
               <div
                 aria-hidden="true"
-                className="absolute bottom-2 size-60 rounded-full bg-[#F3B736]/90 sm:size-72"
+                className="absolute bottom-2 size-60 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28 sm:size-72"
               />
 
               <Image
                 src="/images/cta-worker.png"
-                alt="Smiling Kaam Pay Workspace worker giving thumbs up"
+                alt="Smiling DBC.AI worker giving thumbs up"
                 width={846}
                 height={907}
                 className="relative z-10 h-auto w-full max-w-[320px] object-contain"

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { IndianRupee } from "lucide-react";
+import { DbcLogo } from "@/components/ui/dbc-logo";
 
 const footerLinks = [
   { label: "How It Works", href: "#how-it-works" },
@@ -58,18 +58,8 @@ export function Footer() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left: Brand & Navigation */}
           <div className="flex flex-col items-start gap-5 lg:col-span-6">
-            <Link href="/" className="group flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-                <IndianRupee className="size-4 stroke-[2.5]" />
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                  Kaam Pay
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  Workspace
-                </span>
-              </div>
+            <Link href="/" className="group flex items-center">
+              <DbcLogo />
             </Link>
 
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -97,7 +87,7 @@ export function Footer() {
             <div className="relative w-full max-w-[500px]">
               <Image
                 src="/images/aipay-journey.gif"
-                alt="2D hand-drawn animated journey of a worker using Kaam Pay Workspace"
+                alt="2D hand-drawn animated journey of a worker using DBC.AI"
                 width={800}
                 height={450}
                 unoptimized
@@ -109,7 +99,7 @@ export function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© 2026 Kaam Pay Workspace. All rights reserved.</p>
+          <p>© 2026 DBC.AI. All rights reserved.</p>
           <p>Hand-crafted for flexible earners across India.</p>
         </div>
       </div>

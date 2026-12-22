@@ -17,7 +17,7 @@ import { SHIFT_PREFERENCES, WORK_CATEGORIES } from '@/lib/validators/auth'
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
-  title: 'Admin Overview — Kaam Pay Workspace',
+  title: 'Admin Overview — DBC.AI',
   description: 'Overview of registered workers, category breakdown, and recent sign-ups.',
 }
 

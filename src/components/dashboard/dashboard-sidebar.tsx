@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   ChevronRight,
-  IndianRupee,
   LayoutDashboard,
   Menu,
   ShieldCheck,
@@ -14,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { DbcLogo } from '@/components/ui/dbc-logo'
 import { SignOutButton } from '@/components/auth/sign-out-button'
 import { ProfileRing } from './profile-ring'
 
@@ -86,19 +86,9 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
           <Link
             href={isAdmin ? '/admin' : '/'}
             onClick={() => setMobileOpen(false)}
-            className="group flex items-center gap-2.5"
+            className="group flex items-center"
           >
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-              <IndianRupee className="size-4 stroke-[2.5]" />
-            </span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-                Kaam Pay
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                {isAdmin ? 'Admin' : 'Workspace'}
-              </span>
-            </div>
+            <DbcLogo size="sm" />
           </Link>
 
           <button
@@ -222,13 +212,8 @@ export function DashboardSidebar({ user }: { user: SidebarUser }) {
     <>
       {/* Mobile Top Bar */}
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-md lg:hidden">
-        <Link href={isAdmin ? '/admin' : '/'} className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <IndianRupee className="size-4 stroke-[2.5]" />
-          </span>
-          <span className="font-slab text-distressed text-xl font-black text-primary">
-            Kaam Pay
-          </span>
+        <Link href={isAdmin ? '/admin' : '/'} className="flex items-center">
+          <DbcLogo size="sm" />
         </Link>
 
         <div className="flex items-center gap-2.5">

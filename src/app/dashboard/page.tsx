@@ -17,7 +17,7 @@ import { SHIFT_PREFERENCES } from '@/lib/validators/auth'
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
-  title: 'Dashboard — Kaam Pay Workspace',
+  title: 'Dashboard — DBC.AI',
   description: 'Manage your shifts, profile details, and instant UPI payouts.',
 }
 

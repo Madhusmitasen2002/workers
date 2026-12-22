@@ -1,7 +1,8 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { IndianRupee, ShieldCheck, TrendingUp, Zap } from 'lucide-react'
+import { ShieldCheck, TrendingUp, Zap } from 'lucide-react'
+import { DbcLogo } from '@/components/ui/dbc-logo'
 
 const BENEFITS = [
   {
@@ -21,18 +22,18 @@ const BENEFITS = [
   },
 ] as const
 
-/** Detailed 2-column registration layout matching the Kaam Pay Workspace reference design. */
+/** Detailed 2-column registration layout styled with the DBC.AI gradient theme. */
 export function SignupShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#FCF5EC] text-[#2C2620] font-sans selection:bg-[#D9531E] selection:text-white">
-      {/* Soft Organic Background Shapes */}
+    <div className="min-h-screen relative overflow-hidden bg-[#F7F9FF] text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
+      {/* Soft Gradient Backdrop Blobs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-[36%] size-80 rounded-full bg-[#F5E4D0]/70 blur-2xl"
+        className="pointer-events-none absolute -top-24 left-[36%] size-80 rounded-full bg-[#E100D6]/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-12 right-0 size-96 rounded-full bg-[#F5E4D0]/60 blur-2xl"
+        className="pointer-events-none absolute bottom-12 right-0 size-96 rounded-full bg-[#00C8FF]/12 blur-3xl"
       />
 
       {/* Subtle Halftone Dot Grid (right side) */}
@@ -41,24 +42,14 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
         className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 grid-cols-3 gap-2 opacity-25 xl:grid"
       >
         {Array.from({ length: 18 }).map((_, i) => (
-          <span key={i} className="size-1.5 rounded-full bg-[#D9531E]/60" />
+          <span key={i} className="size-1.5 rounded-full bg-primary/60" />
         ))}
       </div>
 
       {/* Top Bar */}
       <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 pt-5 pb-2 sm:px-8">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-[#D9531E] text-white shadow-sm transition-transform group-hover:scale-105">
-            <IndianRupee className="size-4 stroke-[2.5]" />
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xl font-extrabold tracking-tight text-[#D9531E]">
-              Kaam Pay
-            </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A6F64]">
-              Workspace
-            </span>
-          </div>
+        <Link href="/" className="group flex items-center">
+          <DbcLogo />
         </Link>
       </header>
 
@@ -67,12 +58,12 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
         {/* Left Column: Branding, Benefits, Worker Hero & Callout */}
         <section className="lg:col-span-5 flex flex-col justify-between pt-2 lg:pt-5 lg:pr-2">
           <div>
-            <h1 className="text-[2.15rem] sm:text-[2.5rem] font-extrabold leading-[1.12] tracking-tight text-[#2C2620]">
-              Join <span className="text-[#D9531E]">Kaam Pay Workspace</span>{' '}
+            <h1 className="text-[2.15rem] sm:text-[2.5rem] font-extrabold leading-[1.12] tracking-tight text-foreground">
+              Join <span className="text-dbc-gradient">DBC.AI</span>{' '}
               to find work and earn income
             </h1>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#5E564C] sm:text-[15px]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               Register as a worker and get access to verified work opportunities
               — from local businesses and partners.
             </p>
@@ -81,10 +72,10 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
             <div className="mt-6 grid grid-cols-3 gap-3">
               {BENEFITS.map(({ icon: Icon, line1, line2 }) => (
                 <div key={line1} className="flex items-center gap-2.5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FDECE2] text-[#D9531E] shadow-2xs">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary shadow-2xs">
                     <Icon className="size-4" />
                   </span>
-                  <div className="text-xs font-semibold leading-tight text-[#3A322B]">
+                  <div className="text-xs font-semibold leading-tight text-foreground/90">
                     <p>{line1}</p>
                     <p>{line2}</p>
                   </div>
@@ -95,7 +86,6 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
 
           {/* Worker Portrait + Moon, Mountains & Village Scene + Handwritten Callout */}
           <div className="relative mt-4 hidden lg:block">
-            {/* Moon, Mountains & Indian Village Background Scene */}
             <Image
               src="/images/register-backdrop.jpg"
               alt=""
@@ -104,18 +94,18 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
               priority
               unoptimized
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-6 -left-4 w-[104%] max-w-none h-auto object-contain mix-blend-multiply opacity-95 select-none [mask-image:radial-gradient(ellipse_at_center,black_70%,transparent_100%)]"
+              className="pointer-events-none absolute bottom-6 -left-4 w-[104%] max-w-none h-auto object-contain mix-blend-multiply opacity-65 hue-rotate-[195deg] saturate-150 select-none [mask-image:radial-gradient(ellipse_at_center,black_70%,transparent_100%)]"
             />
 
             <div className="relative z-10 flex items-end gap-2 pt-8">
               <div className="relative w-64 shrink-0">
                 <Image
                   src="/images/register-worker.png"
-                  alt="Smiling Kaam Pay Workspace worker in safety vest"
+                  alt="Smiling DBC.AI worker in safety vest"
                   width={689}
                   height={1060}
                   priority
-                  className="h-auto w-full object-contain drop-shadow-[0_14px_24px_rgba(44,38,32,0.12)] select-none"
+                  className="h-auto w-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] select-none"
                 />
               </div>
 
@@ -126,7 +116,7 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
-                      className="size-5 text-[#D9531E] mt-1"
+                      className="size-5 text-primary mt-1"
                       fill="none"
                     >
                       <path
@@ -136,15 +126,15 @@ export function SignupShell({ children }: { children: React.ReactNode }) {
                         strokeLinecap="round"
                       />
                     </svg>
-                    <div className="font-[family-name:var(--font-script)] text-[1.95rem] leading-[1.05] font-bold text-[#3A322B]">
+                    <div className="font-[family-name:var(--font-script)] text-[1.95rem] leading-[1.05] font-bold text-foreground">
                       <p>Your Skills.</p>
-                      <p className="text-[#D9531E]">Our Support.</p>
+                      <p className="text-dbc-gradient">Our Support.</p>
                     </div>
                   </div>
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 160 16"
-                    className="mt-1 ml-6 w-36 text-[#D9531E]"
+                    className="mt-1 ml-6 w-36 text-primary"
                     fill="none"
                   >
                     <path

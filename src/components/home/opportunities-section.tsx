@@ -92,32 +92,18 @@ export function OpportunitiesSection() {
   return (
     <section
       id="opportunities"
-      className="relative overflow-hidden border-b border-border bg-[#FAF5EB] py-16 sm:py-20"
+      className="relative overflow-hidden border-b border-border bg-card py-16 sm:py-20"
     >
-      {/* Top-left & top-right halftone dots */}
-      <HalftoneDots
-        cols={5}
-        rows={3}
-        dotClass="bg-[#E5A922]/80"
-        className="pointer-events-none absolute left-8 top-6 hidden sm:grid"
-      />
+      {/* Bottom-left halftone dots & bottom-right soft curve */}
       <HalftoneDots
         cols={6}
         rows={3}
-        dotClass="bg-[#E5A922]/80"
-        className="pointer-events-none absolute right-8 top-6 hidden sm:grid"
-      />
-
-      {/* Bottom-left yellow dots & bottom-right soft curve */}
-      <HalftoneDots
-        cols={6}
-        rows={3}
-        dotClass="bg-[#E5A922]/80"
+        dotClass="bg-[#00C8FF]/55"
         className="pointer-events-none absolute bottom-6 left-8 hidden sm:grid"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-[#EFE7D6]/80"
+        className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-secondary/80"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -131,10 +117,10 @@ export function OpportunitiesSection() {
                 </p>
                 <span className="h-px w-12 bg-primary/50" />
               </div>
-              <h2 className="font-slab text-distressed mt-2.5 text-4xl font-black leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+              <h2 className="font-extrabold tracking-tight mt-2.5 text-4xl font-black leading-[1.05] tracking-tight text-foreground sm:text-5xl">
                 Who can join?
               </h2>
-              <p className="font-slab text-distressed mt-1 text-2xl font-black leading-[1.12] tracking-tight text-primary sm:text-[2rem]">
+              <p className="font-extrabold tracking-tight mt-1 text-2xl font-black leading-[1.12] tracking-tight text-primary sm:text-[2rem]">
                 A wide range of professionals are eligible!
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -205,12 +191,12 @@ export function OpportunitiesSection() {
             {/* Golden circle backdrop */}
             <div
               aria-hidden="true"
-              className="absolute bottom-0 size-56 rounded-full bg-[#F3B736]/90 sm:size-64"
+              className="absolute bottom-0 size-56 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28 sm:size-64"
             />
 
             <Image
               src="/images/eligibility/team-sketch.png"
-              alt="Diverse Indian professionals eligible for Kaam Pay Workspace"
+              alt="Diverse Indian professionals eligible for DBC.AI"
               width={1376}
               height={710}
               className="relative z-10 h-auto w-full max-w-[600px] object-contain"
@@ -230,7 +216,7 @@ export function OpportunitiesSection() {
               className="flex items-center gap-3.5 rounded-xl border border-border bg-[#FDFBF7] px-4 py-3 shadow-2xs transition-colors hover:border-primary/40"
             >
               <div className="relative flex size-16 shrink-0 items-end justify-center">
-                <span className="absolute inset-0 rounded-full bg-[#F3B736]/90" />
+                <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28" />
                 <Image
                   src={role.image}
                   alt={role.title}
