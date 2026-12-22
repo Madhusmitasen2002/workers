@@ -55,7 +55,7 @@ async function AdminOverviewContent() {
               Admin Console • {session.user.name}
             </div>
             <h1 className="font-slab text-distressed text-3xl sm:text-4xl font-black tracking-tight text-foreground">
-              Workspace Overview
+              Admin Overview
             </h1>
             <p className="mt-1.5 text-sm sm:text-base text-muted-foreground max-w-xl">
               Monitor worker registrations, profile readiness, and workforce distribution across categories and shifts.

@@ -189,7 +189,7 @@ function DashboardFallback() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
       <p className="text-sm font-medium text-muted-foreground">
-        Loading your workspace...
+        Loading your dashboard...
       </p>
     </div>
   )

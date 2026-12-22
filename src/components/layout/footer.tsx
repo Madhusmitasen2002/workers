@@ -86,7 +86,7 @@ export function Footer() {
           <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end">
             <div className="relative w-full max-w-[500px]">
               <Image
-                src="/images/aipay-journey.gif"
+                src="/images/kaam-pay-journey.gif"
                 alt="2D hand-drawn animated journey of a worker using DBC.AI"
                 width={800}
                 height={450}

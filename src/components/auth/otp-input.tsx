@@ -19,7 +19,7 @@ interface OtpInputProps {
   error?: string
 }
 
-/** 6-digit segmented OTP input (3 + 3 with separator) styled with AiPay Workspace theme tokens. */
+/** 6-digit segmented OTP input (3 + 3 with separator) styled with Kaam Pay Workspace theme tokens. */
 export function OtpInput({
   id = 'otp',
   label,

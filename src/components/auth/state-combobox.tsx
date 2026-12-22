@@ -32,10 +32,15 @@ export function StateCombobox({
     return INDIAN_STATES.filter((st) => st.toLowerCase().includes(q))
   }, [query])
 
+  const closeDropdown = () => {
+    setOpen(false)
+    setQuery('')
+  }
+
   useEffect(() => {
     function handleOutsideClick(e: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false)
+        closeDropdown()
       }
     }
     document.addEventListener('mousedown', handleOutsideClick)
@@ -45,8 +50,6 @@ export function StateCombobox({
   useEffect(() => {
     if (open) {
       setTimeout(() => inputRef.current?.focus(), 0)
-    } else {
-      setQuery('')
     }
   }, [open])
 
@@ -55,10 +58,15 @@ export function StateCombobox({
       <button
         id={id}
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          if (open) {
+            closeDropdown()
+          } else {
+            setOpen(true)
+          }
+        }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-invalid={Boolean(error)}
         className={cn(
           'flex w-full items-center justify-between rounded-xl border bg-white px-3 py-2.5 text-left text-xs sm:text-sm outline-none transition-all',
           value ? 'text-foreground' : 'text-muted-foreground/70',
@@ -86,11 +94,11 @@ export function StateCombobox({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Escape') setOpen(false)
+                if (e.key === 'Escape') closeDropdown()
                 if (e.key === 'Enter' && filtered.length > 0) {
                   e.preventDefault()
                   onChange(filtered[0])
-                  setOpen(false)
+                  closeDropdown()
                 }
               }}
               placeholder="Search state or UT..."
@@ -112,7 +120,7 @@ export function StateCombobox({
                       aria-selected={isSelected}
                       onClick={() => {
                         onChange(st)
-                        setOpen(false)
+                        closeDropdown()
                       }}
                       className={cn(
                         'flex w-full items-center justify-between px-3 py-2 text-left text-xs transition-colors',
