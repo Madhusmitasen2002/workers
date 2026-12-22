@@ -9,8 +9,8 @@ import { requireAdmin } from '@/lib/auth-guard'
 import { UsersDirectory, type AdminUserRecord } from '@/components/admin/users-directory'
 
 export const metadata: Metadata = {
-  title: 'All Users — Kaam Pay Admin',
-  description: 'Filter and inspect complete profiles of all registered Kaam Pay users.',
+  title: 'All Users — DBC.AI Admin',
+  description: 'Filter and inspect complete profiles of all registered DBC.AI users.',
 }
 
 async function AdminUsersContent() {

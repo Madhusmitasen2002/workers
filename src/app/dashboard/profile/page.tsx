@@ -4,7 +4,7 @@ import { requireAuth } from '@/lib/auth-guard'
 import { ProfileStepperForm } from '@/components/profile/profile-stepper-form'
 
 export const metadata: Metadata = {
-  title: 'Complete Profile — Kaam Pay',
+  title: 'Complete Profile — DBC.AI',
   description: 'Complete your worker profile in 3 quick parts to unlock instant UPI payouts.',
 }
 

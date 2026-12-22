@@ -31,14 +31,14 @@ const faqs = [
   {
     icon: Zap,
     solid: true,
-    q: "How fast do I get paid on Kaam Pay?",
+    q: "How fast do I get paid on DBC.AI?",
     a: "Earnings are settled immediately after shift sign-off and can be withdrawn anytime via UPI or bank transfer.",
   },
   {
     icon: BadgeIndianRupee,
     solid: false,
     q: "Is there any registration or platform fee?",
-    a: "No. Joining Kaam Pay is completely free for workers—you keep 100% of your displayed shift pay.",
+    a: "No. Joining DBC.AI is completely free for workers—you keep 100% of your displayed shift pay.",
   },
   {
     icon: CalendarCheck,
@@ -82,31 +82,17 @@ export function PayoutsFaqSection() {
   return (
     <section
       id="payouts"
-      className="relative overflow-hidden border-b border-border bg-[#FAF5EB] py-16 sm:py-20"
+      className="relative overflow-hidden border-b border-border bg-card py-16 sm:py-20"
     >
-      {/* Top-left & top-right halftone dots */}
-      <HalftoneDots
-        cols={5}
-        rows={3}
-        dotClass="bg-foreground/25"
-        className="pointer-events-none absolute left-8 top-6 hidden sm:grid"
-      />
-      <HalftoneDots
-        cols={6}
-        rows={3}
-        dotClass="bg-[#E5A922]/80"
-        className="pointer-events-none absolute right-8 top-6 hidden sm:grid"
-      />
-
-      {/* Bottom-left decorative curve & yellow dots */}
+      {/* Bottom-left decorative curve & cyan dots */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-[#EFE7D6]/85"
+        className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-secondary/85"
       />
       <HalftoneDots
         cols={5}
         rows={3}
-        dotClass="bg-[#E5A922]/80"
+        dotClass="bg-[#00C8FF]/55"
         className="pointer-events-none absolute bottom-6 left-6 hidden sm:grid"
       />
 
@@ -120,7 +106,7 @@ export function PayoutsFaqSection() {
               </p>
               <span className="h-px w-12 bg-[#4D7C4F]/40" />
             </div>
-            <h2 className="font-slab text-distressed mt-2.5 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-extrabold tracking-tight mt-2.5 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-4xl">
               Your earnings, when you need them
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -172,7 +158,7 @@ export function PayoutsFaqSection() {
             {/* Golden circle backdrop */}
             <div
               aria-hidden="true"
-              className="absolute bottom-2 size-64 rounded-full bg-[#F3B736]/90 sm:size-72"
+              className="absolute bottom-2 size-64 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28 sm:size-72"
             />
             <Image
               src="/images/payout-worker.png"
@@ -193,7 +179,7 @@ export function PayoutsFaqSection() {
               </p>
               <span className="h-px w-12 bg-primary/40" />
             </div>
-            <h3 className="font-slab text-distressed mt-2 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+            <h3 className="font-extrabold tracking-tight mt-2 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               Frequently asked questions
             </h3>
           </FadeIn>

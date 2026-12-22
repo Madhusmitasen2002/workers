@@ -4,9 +4,9 @@ import { AuthShell } from '@/components/auth/auth-shell'
 import { LoginForm } from '@/components/auth/login-form'
 
 export const metadata: Metadata = {
-  title: 'Sign In — Kaam Pay',
+  title: 'Sign In — DBC.AI',
   description:
-    'Sign in to browse verified shifts, track your earnings, and manage your schedule on Kaam Pay.',
+    'Sign in to browse verified shifts, track your earnings, and manage your schedule on DBC.AI.',
 }
 
 export default function SignInPage() {
@@ -15,7 +15,7 @@ export default function SignInPage() {
       panelTitle={
         <>
           Welcome back to{' '}
-          <span className="text-primary">Kaam Pay</span>
+          <span className="text-dbc-gradient">DBC.AI</span>
         </>
       }
       panelDescription="Sign in to browse verified shifts, track your earnings, and manage your schedule—all in one place."

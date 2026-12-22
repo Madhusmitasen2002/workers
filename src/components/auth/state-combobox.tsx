@@ -69,25 +69,25 @@ export function StateCombobox({
         aria-expanded={open}
         className={cn(
           'flex w-full items-center justify-between rounded-xl border bg-white px-3 py-2.5 text-left text-xs sm:text-sm outline-none transition-all',
-          value ? 'text-[#2C2620]' : 'text-[#A3988C]',
+          value ? 'text-foreground' : 'text-muted-foreground/70',
           error
             ? 'border-destructive focus:ring-3 focus:ring-destructive/20'
-            : 'border-[#E5DDD2] focus:border-[#D9531E] focus:ring-3 focus:ring-[#D9531E]/15'
+            : 'border-input focus:border-ring focus:ring-3 focus:ring-ring/15'
         )}
       >
         <span className="truncate">{value || placeholder}</span>
         <ChevronDown
           className={cn(
-            'size-4 shrink-0 text-[#8C8175] transition-transform',
+            'size-4 shrink-0 text-muted-foreground transition-transform',
             open && 'rotate-180'
           )}
         />
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 bottom-full z-50 mb-1.5 overflow-hidden rounded-xl border border-[#E5DDD2] bg-white shadow-lg">
-          <div className="flex items-center gap-2 border-b border-[#EFE6DA] px-2.5 py-2">
-            <Search className="size-3.5 shrink-0 text-[#8C8175]" />
+        <div className="absolute left-0 right-0 bottom-full z-50 mb-1.5 overflow-hidden rounded-xl border border-border bg-background shadow-lg">
+          <div className="flex items-center gap-2 border-b border-border px-2.5 py-2">
+            <Search className="size-3.5 shrink-0 text-muted-foreground" />
             <input
               ref={inputRef}
               type="text"
@@ -102,13 +102,13 @@ export function StateCombobox({
                 }
               }}
               placeholder="Search state or UT..."
-              className="w-full bg-transparent text-xs text-[#2C2620] placeholder:text-[#A3988C] outline-none"
+              className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground/60 outline-none"
             />
           </div>
 
           <ul role="listbox" className="max-h-48 overflow-y-auto py-1">
             {filtered.length === 0 ? (
-              <li className="px-3 py-2 text-xs text-[#8C8175]">No matching state</li>
+              <li className="px-3 py-2 text-xs text-muted-foreground">No matching state</li>
             ) : (
               filtered.map((st) => {
                 const isSelected = value === st
@@ -125,12 +125,12 @@ export function StateCombobox({
                       className={cn(
                         'flex w-full items-center justify-between px-3 py-2 text-left text-xs transition-colors',
                         isSelected
-                          ? 'bg-[#FFF8F4] font-semibold text-[#D9531E]'
-                          : 'text-[#2C2620] hover:bg-[#FAF7F3]'
+                          ? 'bg-secondary font-semibold text-primary'
+                          : 'text-foreground hover:bg-muted'
                       )}
                     >
                       <span className="truncate">{st}</span>
-                      {isSelected && <Check className="size-3.5 shrink-0 text-[#D9531E]" />}
+                      {isSelected && <Check className="size-3.5 shrink-0 text-primary" />}
                     </button>
                   </li>
                 )

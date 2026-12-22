@@ -1,7 +1,8 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Clock, IndianRupee, ShieldCheck, Zap, type LucideIcon } from 'lucide-react'
+import { Clock, ShieldCheck, Zap, type LucideIcon } from 'lucide-react'
+import { DbcLogo } from '@/components/ui/dbc-logo'
 
 interface HighlightItem {
   icon: LucideIcon
@@ -53,13 +54,8 @@ export function AuthShell({
 
         {/* Brand Logo matching Navbar */}
         <div className="relative z-10">
-          <Link href="/" className="group flex items-center gap-2.5 w-fit">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-              <IndianRupee className="size-4 stroke-[2.5]" />
-            </span>
-            <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-              Kaam Pay
-            </span>
+          <Link href="/" className="group flex items-center w-fit">
+            <DbcLogo />
           </Link>
         </div>
 
@@ -89,7 +85,7 @@ export function AuthShell({
         <div className="relative z-10 mt-auto pt-2 flex justify-center">
           <Image
             src="/images/auth-workers-training.png"
-            alt="Kaam Pay workers training and collaborating on shifts"
+            alt="DBC.AI workers training and collaborating on shifts"
             width={1055}
             height={737}
             priority
@@ -102,13 +98,8 @@ export function AuthShell({
       <main className="flex-1 flex items-center justify-center p-6 sm:p-12 bg-background relative">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
-          <Link href="/" className="lg:hidden flex items-center justify-center gap-2.5 mb-8">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-              <IndianRupee className="size-4 stroke-[2.5]" />
-            </span>
-            <span className="font-slab text-distressed text-xl font-black tracking-tight text-primary">
-              Kaam Pay
-            </span>
+          <Link href="/" className="lg:hidden flex items-center justify-center mb-8">
+            <DbcLogo size="sm" />
           </Link>
 
           <div className="bg-card text-card-foreground rounded-2xl shadow-sm p-8 sm:p-10 border border-border">

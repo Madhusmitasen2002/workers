@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, IndianRupee, LayoutDashboard, Menu, X } from "lucide-react";
+import { ArrowRight, LayoutDashboard, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DbcLogo } from "@/components/ui/dbc-logo";
 import { useSession } from "@/lib/auth-client";
 import type { NavItem } from "@/types";
 
@@ -32,13 +33,8 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-            <IndianRupee className="size-4 stroke-[2.5]" />
-          </span>
-          <span className="font-slab text-distressed text-2xl font-black tracking-tight text-primary">
-            Kaam Pay
-          </span>
+        <Link href="/" className="group flex items-center">
+          <DbcLogo />
         </Link>
 
         {/* Desktop Nav Links */}
@@ -58,7 +54,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {session?.user ? (
             <Button
-              className="px-4 font-semibold"
+              className="rounded-full bg-dbc-gradient px-5 font-semibold text-white hover:opacity-95"
               nativeButton={false}
               render={<Link href={dashboardHref} />}
             >
@@ -69,17 +65,19 @@ export function Navbar() {
             <>
               <Button
                 variant="ghost"
+                className="rounded-full px-4"
                 nativeButton={false}
                 render={<Link href="/login" />}
               >
                 Sign In
               </Button>
               <Button
-                className="px-4 font-semibold"
+                variant="outline"
+                className="rounded-full border-foreground/70 px-5 font-semibold hover:bg-secondary"
                 nativeButton={false}
                 render={<Link href="/signup" />}
               >
-                Join Now
+                Register
                 <ArrowRight className="size-4" />
               </Button>
             </>

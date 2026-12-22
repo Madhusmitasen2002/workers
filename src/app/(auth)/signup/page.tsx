@@ -3,9 +3,9 @@ import { SignupShell } from '@/components/auth/signup-shell'
 import { SignUpForm } from '@/components/auth/signup-form'
 
 export const metadata: Metadata = {
-  title: 'Create Profile — Kaam Pay',
+  title: 'Create Profile — DBC.AI',
   description:
-    'Join Kaam Pay to find work and earn income with verified local opportunities.',
+    'Join DBC.AI to find work and earn income with verified local opportunities.',
 }
 
 export default function SignUpPage() {

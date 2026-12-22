@@ -14,7 +14,7 @@ import { FadeIn } from "@/components/animations/fade-in";
 function HalftoneDots({
   cols = 6,
   rows = 3,
-  dotClass = "bg-[#D99B16]/70",
+  dotClass = "bg-primary/45",
   className = "",
 }: {
   cols?: number;
@@ -80,12 +80,12 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden border-b border-border bg-[#FAF5EB] py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-border bg-card py-16 sm:py-24"
     >
-      {/* Decorative organic curve, yellow halftone dots & happy smiling worker in top-right */}
+      {/* Decorative organic curve, cyan halftone dots & happy smiling worker in top-right */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 top-16 hidden size-[460px] items-center justify-center rounded-full bg-[#EFE7D6]/75 lg:flex"
+        className="pointer-events-none absolute -right-12 top-16 hidden size-[460px] items-center justify-center rounded-full bg-secondary/75 lg:flex"
       >
         <Image
           src="/images/happy-worker.png"
@@ -98,14 +98,8 @@ export function HowItWorksSection() {
       <HalftoneDots
         cols={6}
         rows={3}
-        dotClass="bg-[#E5A922]/75"
+        dotClass="bg-[#00C8FF]/55"
         className="pointer-events-none absolute right-8 top-8 hidden sm:grid"
-      />
-      <HalftoneDots
-        cols={5}
-        rows={3}
-        dotClass="bg-foreground/25"
-        className="pointer-events-none absolute left-8 top-8 hidden sm:grid"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -117,7 +111,7 @@ export function HowItWorksSection() {
             </p>
             <span className="h-px w-12 bg-primary/50" />
           </div>
-          <h2 className="font-slab text-distressed mt-3 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+          <h2 className="font-extrabold tracking-tight mt-3 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-5xl">
             Start earning in three
             <br />
             quick steps
@@ -138,11 +132,11 @@ export function HowItWorksSection() {
             className="flex flex-col items-center text-center"
           >
             <div className="relative flex h-56 w-64 items-center justify-center">
-              <span className="font-slab text-distressed absolute left-1 top-0 z-10 text-5xl font-black text-primary">
+              <span className="font-extrabold tracking-tight absolute left-1 top-0 z-10 text-5xl font-black text-primary">
                 01
               </span>
               {/* Golden Circle */}
-              <div className="size-44 shrink-0 rounded-full bg-[#F3B736]/90" />
+              <div className="size-44 shrink-0 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28" />
               {/* Left dark halftone dots */}
               <HalftoneDots
                 cols={4}
@@ -169,7 +163,7 @@ export function HowItWorksSection() {
               </div>
             </div>
 
-            <h3 className="font-slab mt-4 text-xl font-black text-foreground">
+            <h3 className="font-bold mt-4 text-xl font-black text-foreground">
               Create your profile
             </h3>
             <p className="mt-2 max-w-[260px] text-sm leading-relaxed text-muted-foreground">
@@ -193,18 +187,18 @@ export function HowItWorksSection() {
             className="flex flex-col items-center text-center"
           >
             <div className="relative flex h-56 w-64 items-center justify-center">
-              <span className="font-slab text-distressed absolute left-1 top-0 z-10 text-5xl font-black text-primary">
+              <span className="font-extrabold tracking-tight absolute left-1 top-0 z-10 text-5xl font-black text-primary">
                 02
               </span>
               {/* Golden Circle */}
-              <div className="size-44 shrink-0 rounded-full bg-[#F3B736]/90" />
+              <div className="size-44 shrink-0 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28" />
               {/* Top-right sparks */}
               <AccentSparks className="absolute right-2 top-5" />
 
               {/* Floating Job Category Cards */}
               <div className="absolute z-20 flex w-44 flex-col gap-2">
                 <div className="flex items-center gap-2.5 rounded-lg border border-border bg-white px-3 py-2 text-left shadow-md">
-                  <span className="flex size-7 items-center justify-center rounded-md bg-[#FAF5EB] text-primary">
+                  <span className="flex size-7 items-center justify-center rounded-md bg-card text-primary">
                     <ChefHat className="size-4" />
                   </span>
                   <span className="text-xs font-semibold text-foreground">
@@ -212,7 +206,7 @@ export function HowItWorksSection() {
                   </span>
                 </div>
                 <div className="flex translate-x-2 items-center gap-2.5 rounded-lg border border-border bg-white px-3 py-2 text-left shadow-md">
-                  <span className="flex size-7 items-center justify-center rounded-md bg-[#FAF5EB] text-[#B45309]">
+                  <span className="flex size-7 items-center justify-center rounded-md bg-card text-[#B45309]">
                     <Bike className="size-4" />
                   </span>
                   <span className="text-xs font-semibold text-foreground">
@@ -220,7 +214,7 @@ export function HowItWorksSection() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5 rounded-lg border border-border bg-white px-3 py-2 text-left shadow-md">
-                  <span className="flex size-7 items-center justify-center rounded-md bg-[#FAF5EB] text-[#4D7C4F]">
+                  <span className="flex size-7 items-center justify-center rounded-md bg-card text-[#4D7C4F]">
                     <Warehouse className="size-4" />
                   </span>
                   <span className="text-xs font-semibold text-foreground">
@@ -230,7 +224,7 @@ export function HowItWorksSection() {
               </div>
             </div>
 
-            <h3 className="font-slab mt-4 text-xl font-black text-foreground">
+            <h3 className="font-bold mt-4 text-xl font-black text-foreground">
               Choose your shift
             </h3>
             <p className="mt-2 max-w-[260px] text-sm leading-relaxed text-muted-foreground">
@@ -254,11 +248,11 @@ export function HowItWorksSection() {
             className="flex flex-col items-center text-center"
           >
             <div className="relative flex h-56 w-64 items-center justify-center">
-              <span className="font-slab text-distressed absolute left-1 top-0 z-10 text-5xl font-black text-primary">
+              <span className="font-extrabold tracking-tight absolute left-1 top-0 z-10 text-5xl font-black text-primary">
                 03
               </span>
               {/* Golden Circle */}
-              <div className="size-44 shrink-0 rounded-full bg-[#F3B736]/90" />
+              <div className="size-44 shrink-0 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28" />
               {/* Bottom-left dark halftone dots */}
               <HalftoneDots
                 cols={4}
@@ -276,9 +270,9 @@ export function HowItWorksSection() {
                   ₹500
                 </div>
                 {/* Wallet Body */}
-                <div className="relative flex h-24 w-32 -rotate-3 items-center justify-center rounded-xl border-2 border-foreground/80 bg-[#3B332B] text-[#EFE7D6] shadow-xl">
+                <div className="relative flex h-24 w-32 -rotate-3 items-center justify-center rounded-xl border-2 border-foreground/80 bg-[#3B332B] text-white shadow-xl">
                   <div className="pointer-events-none absolute inset-1.5 rounded-lg border border-dashed border-[#EFE7D6]/30" />
-                  <span className="font-slab text-4xl font-black text-[#EFE7D6]">
+                  <span className="font-bold text-4xl font-black text-white">
                     ₹
                   </span>
                 </div>
@@ -289,7 +283,7 @@ export function HowItWorksSection() {
               </div>
             </div>
 
-            <h3 className="font-slab mt-4 text-xl font-black text-foreground">
+            <h3 className="font-bold mt-4 text-xl font-black text-foreground">
               Get paid
             </h3>
             <p className="mt-2 max-w-[260px] text-sm leading-relaxed text-muted-foreground">
