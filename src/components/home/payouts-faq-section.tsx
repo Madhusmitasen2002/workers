@@ -2,176 +2,111 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  BadgeIndianRupee,
-  CalendarCheck,
-  Clock,
-  IdCard,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
 import { FadeIn } from "@/components/animations/fade-in";
 
 const payoutBenefits = [
-  {
-    icon: Zap,
-    text: "Direct UPI & IMPS bank transfers",
-  },
-  {
-    icon: Clock,
-    text: "Upfront shift pay shown before you accept",
-  },
-  {
-    icon: ShieldCheck,
-    text: "Zero hidden deductions or joining fees",
-  },
+  "Direct UPI & IMPS bank transfers",
+  "Upfront shift pay shown before you accept",
+  "Zero hidden deductions or joining fees",
 ];
 
 const faqs = [
   {
-    icon: Zap,
-    solid: true,
     q: "How fast do I get paid on DBC.AI?",
     a: "Earnings are settled immediately after shift sign-off and can be withdrawn anytime via UPI or bank transfer.",
   },
   {
-    icon: BadgeIndianRupee,
-    solid: false,
     q: "Is there any registration or platform fee?",
-    a: "No. Joining DBC.AI is completely free for workers—you keep 100% of your displayed shift pay.",
+    a: "No. Joining DBC.AI is completely free for workers — you keep 100% of your displayed shift pay.",
   },
   {
-    icon: CalendarCheck,
-    solid: false,
     q: "Can I work only on weekends or evenings?",
     a: "Yes. You choose every shift you accept, with zero minimum weekly hour commitments.",
   },
   {
-    icon: IdCard,
-    solid: false,
     q: "What documents do I need to start?",
     a: "Just a valid phone number, basic ID verification, and your UPI ID or bank account for instant payouts.",
   },
 ];
 
-function HalftoneDots({
-  cols = 5,
-  rows = 6,
-  dotClass = "bg-foreground/70",
-  className = "",
-}: {
-  cols?: number;
-  rows?: number;
-  dotClass?: string;
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`grid gap-2 ${className}`}
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-    >
-      {Array.from({ length: cols * rows }).map((_, i) => (
-        <span key={i} className={`size-1.5 rounded-full ${dotClass}`} />
-      ))}
-    </div>
-  );
-}
-
 export function PayoutsFaqSection() {
   return (
     <section
       id="payouts"
-      className="relative overflow-hidden border-b border-border bg-card py-16 sm:py-20"
+      className="relative overflow-hidden border-b border-border/70 bg-white/40 py-16 sm:py-24"
     >
-      {/* Bottom-left decorative curve & cyan dots */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-secondary/85"
-      />
-      <HalftoneDots
-        cols={5}
-        rows={3}
-        dotClass="bg-[#00C8FF]/55"
-        className="pointer-events-none absolute bottom-6 left-6 hidden sm:grid"
-      />
-
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Left Column: Instant Payouts + Worker & UPI Illustration */}
-        <div className="lg:col-span-6">
+        {/* Left Column: Instant Payouts + Real Worker Pill & Payout Card */}
+        <div className="lg:col-span-5 space-y-6">
           <FadeIn>
             <div className="flex items-center gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4D7C4F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 Instant Payouts
               </p>
-              <span className="h-px w-12 bg-[#4D7C4F]/40" />
+              <span className="h-px w-12 bg-primary/40" />
             </div>
-            <h2 className="font-extrabold tracking-tight mt-2.5 text-3xl font-black leading-[1.08] tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-2.5 text-3xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-4xl">
               Your earnings, when you need them
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
               No waiting for monthly payroll cycles. Track every rupee earned in
               real time and cash out directly to UPI.
             </p>
 
-            <ul className="mt-6 space-y-3.5">
+            <ul className="mt-5 space-y-2.5">
               {payoutBenefits.map((benefit) => (
                 <li
-                  key={benefit.text}
-                  className="flex items-center gap-3.5 text-sm font-medium text-foreground"
+                  key={benefit}
+                  className="flex items-center gap-3 text-sm font-medium text-foreground"
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                    <benefit.icon className="size-4" />
-                  </span>
-                  <span>{benefit.text}</span>
+                  <span className="size-1.5 rounded-full bg-primary shrink-0" />
+                  <span>{benefit}</span>
                 </li>
               ))}
             </ul>
           </FadeIn>
 
-          {/* Collage Illustration: Golden Circle + Dots + Sparks + Worker & UPI */}
+          {/* Real Worker Pill + Live Payout Chip */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="relative mt-2 flex items-end justify-center"
+            transition={{ duration: 0.45 }}
+            className="relative flex items-end gap-5 pt-2"
           >
-            {/* Dark halftone dots on the left */}
-            <HalftoneDots
-              cols={5}
-              rows={6}
-              dotClass="bg-foreground/75"
-              className="absolute bottom-8 left-4 hidden sm:grid"
-            />
-            {/* Terracotta sparks on top-right */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 40 40"
-              className="absolute right-6 top-2 hidden size-9 text-primary sm:block"
-              fill="currentColor"
-            >
-              <path d="M7 14 L18 5 L15 12 Z" />
-              <path d="M12 22 L32 16 L28 23 Z" />
-              <path d="M9 29 L24 31 L20 36 Z" />
-            </svg>
-            {/* Golden circle backdrop */}
-            <div
-              aria-hidden="true"
-              className="absolute bottom-2 size-64 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28 sm:size-72"
-            />
-            <Image
-              src="/images/payout-worker.png"
-              alt="Happy worker checking instant UPI payout success"
-              width={921}
-              height={906}
-              className="relative z-10 h-auto w-full max-w-[360px] object-contain"
-            />
+            <div className="relative h-64 w-44 shrink-0 overflow-hidden rounded-full bg-[#00C8FF] shadow-[0_18px_40px_rgba(0,200,255,0.25)]">
+              <Image
+                src="/images/worker-chef.png"
+                alt="DBC.AI worker receiving instant UPI payout"
+                fill
+                className="object-cover object-top pt-3 scale-105"
+              />
+            </div>
+
+            <div className="mb-4 flex-1 overflow-hidden rounded-2xl border border-border/80 bg-white/90 shadow-[0_18px_40px_rgba(15,23,42,0.06)] backdrop-blur-sm">
+              <div className="h-1 w-full bg-dbc-gradient" />
+              <div className="p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    Payout
+                  </span>
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                    Settled
+                  </span>
+                </div>
+                <p className="text-2xl font-extrabold tracking-tight text-foreground">
+                  ₹850
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  Direct UPI • Same day
+                </p>
+              </div>
+            </div>
           </motion.div>
         </div>
 
-        {/* Right Column: FAQ */}
-        <div id="faq" className="lg:col-span-6 lg:pt-2">
+        {/* Right Column: Clean Editorial FAQ */}
+        <div id="faq" className="lg:col-span-7 lg:pl-6">
           <FadeIn className="mb-6">
             <div className="flex items-center gap-3">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
@@ -179,33 +114,33 @@ export function PayoutsFaqSection() {
               </p>
               <span className="h-px w-12 bg-primary/40" />
             </div>
-            <h3 className="font-extrabold tracking-tight mt-2 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
               Frequently asked questions
             </h3>
           </FadeIn>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {faqs.map((item, idx) => (
               <motion.div
                 key={item.q}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="flex items-start gap-4 rounded-2xl border border-border bg-[#FDFBF7] p-5 shadow-2xs transition-colors hover:border-primary/40"
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="rounded-2xl border border-border/80 bg-white/80 p-5 backdrop-blur-xs transition-colors hover:border-primary/40"
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F6CCB7] text-foreground">
-                  <item.icon
-                    className={`size-5 ${item.solid ? "fill-current" : ""}`}
-                  />
-                </span>
-                <div>
-                  <h4 className="text-base font-bold text-foreground">
-                    {item.q}
-                  </h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    {item.a}
-                  </p>
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 text-xs font-extrabold tracking-wider text-dbc-gradient shrink-0">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h4 className="text-base font-bold text-foreground">
+                      {item.q}
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                      {item.a}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             ))}

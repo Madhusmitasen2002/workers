@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, Geist, Geist_Mono, Rokkitt } from "next/font/google";
+import { CursorGrainBackdrop } from "@/components/layout/cursor-grain-backdrop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,7 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${rokkitt.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-transparent text-foreground">
+        <CursorGrainBackdrop />
         {children}
       </body>
     </html>

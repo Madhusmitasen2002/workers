@@ -14,7 +14,7 @@ const metrics = [
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden border-b border-border/70 bg-transparent">
       {/* Top-left halftone dots */}
       <div
         aria-hidden="true"

@@ -3,266 +3,176 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/animations/fade-in";
 
 const roles = [
   {
     title: "Chefs & Cooks",
-    description: "Prepare delicious food and earn extra income.",
-    image: "/images/eligibility/chef.png",
+    description: "Prepare quality food for kitchens, events, and cafes.",
   },
   {
     title: "Delivery Partners",
-    description: "Deliver happiness in your area.",
-    image: "/images/eligibility/delivery.png",
+    description: "Complete fast local deliveries on flexible routes.",
   },
   {
     title: "Warehouse Staff",
-    description: "Manage and move with ease.",
-    image: "/images/eligibility/warehouse.png",
+    description: "Handle packing, sorting, and dispatch shifts.",
   },
   {
     title: "Electricians",
-    description: "Power up your skills and get work.",
-    image: "/images/eligibility/electrician.png",
+    description: "Take on verified installation and repair assignments.",
   },
   {
     title: "Plumbers",
-    description: "Fix and maintain with confidence.",
-    image: "/images/eligibility/plumber.png",
+    description: "Fix and maintain residential and commercial sites.",
   },
   {
     title: "Carpenters",
-    description: "Build a better future.",
-    image: "/images/eligibility/carpenter.png",
+    description: "Build, assemble, and repair on your own schedule.",
   },
   {
     title: "Cleaners",
-    description: "Keep spaces clean and earn.",
-    image: "/images/eligibility/cleaner.png",
+    description: "Keep homes, offices, and venues spotless.",
   },
   {
     title: "Drivers",
-    description: "Drive your skills for more income.",
-    image: "/images/eligibility/driver.png",
+    description: "Earn steady income driving across your city.",
   },
   {
     title: "Helpers & Laborers",
-    description: "Support with your hard work.",
-    image: "/images/eligibility/helper.png",
+    description: "Support active local teams and event setups.",
   },
   {
     title: "Technicians",
-    description: "Solve, maintain, and earn more.",
-    image: "/images/eligibility/technician.png",
+    description: "Install, troubleshoot, and maintain equipment.",
   },
   {
     title: "Home Service Experts",
-    description: "Service at your convenience.",
-    image: "/images/eligibility/homeservice.png",
+    description: "Accept on-demand visits near your location.",
   },
 ];
 
-function HalftoneDots({
-  cols = 6,
-  rows = 3,
-  dotClass = "bg-foreground/70",
-  className = "",
-}: {
-  cols?: number;
-  rows?: number;
-  dotClass?: string;
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`grid gap-2 ${className}`}
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-    >
-      {Array.from({ length: cols * rows }).map((_, i) => (
-        <span key={i} className={`size-1.5 rounded-full ${dotClass}`} />
-      ))}
-    </div>
-  );
-}
+const showcaseWorkers = [
+  { src: "/images/worker-delivery.png", alt: "Delivery partner", bg: "bg-[#6D5DFC]", height: "h-40 sm:h-48", offset: "mb-0" },
+  { src: "/images/worker-chef.png", alt: "Chef and cook", bg: "bg-[#00C8FF]", height: "h-44 sm:h-52", offset: "mb-4" },
+  { src: "/images/register-worker.png", alt: "Warehouse staff", bg: "bg-gradient-to-b from-[#5B4CF5] to-[#00C8FF]", height: "h-52 sm:h-60", offset: "mb-0" },
+  { src: "/images/worker-hospitality.png", alt: "Hospitality professional", bg: "bg-[#E100D6]", height: "h-44 sm:h-52", offset: "mb-4" },
+  { src: "/images/worker-technician.png", alt: "Technician", bg: "bg-[#3B82F6]", height: "h-40 sm:h-48", offset: "mb-0" },
+];
 
 export function OpportunitiesSection() {
   return (
     <section
       id="opportunities"
-      className="relative overflow-hidden border-b border-border bg-card py-16 sm:py-20"
+      className="relative overflow-hidden border-b border-border/70 bg-transparent py-16 sm:py-24"
     >
-      {/* Bottom-left halftone dots & bottom-right soft curve */}
-      <HalftoneDots
-        cols={6}
-        rows={3}
-        dotClass="bg-[#00C8FF]/55"
-        className="pointer-events-none absolute bottom-6 left-8 hidden sm:grid"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-secondary/80"
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Left Headline + Right 5-Worker Team */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="relative pb-4 lg:col-span-5">
+        {/* Header + Cohesive Real Worker Pill Row */}
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 mb-12">
+          <div className="lg:col-span-5">
             <FadeIn>
               <div className="flex items-center gap-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                   Eligibility
                 </p>
-                <span className="h-px w-12 bg-primary/50" />
+                <span className="h-px w-12 bg-primary/40" />
               </div>
-              <h2 className="font-extrabold tracking-tight mt-2.5 text-4xl font-black leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+              <h2 className="mt-2.5 text-4xl font-extrabold leading-[1.06] tracking-tight text-foreground sm:text-5xl">
                 Who can join?
               </h2>
-              <p className="font-extrabold tracking-tight mt-1 text-2xl font-black leading-[1.12] tracking-tight text-primary sm:text-[2rem]">
+              <p className="mt-1.5 text-2xl font-extrabold leading-[1.15] tracking-tight text-dbc-gradient sm:text-[1.95rem]">
                 A wide range of professionals are eligible!
               </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Whether you&apos;re a skilled professional or a service expert,
-                find opportunities that match your expertise.
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                Whether you&apos;re a skilled technician or a service expert,
+                pick verified shifts that match your experience and availability.
               </p>
             </FadeIn>
-
-            {/* Curved arrow pointing down to grid */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 36 52"
-              fill="none"
-              className="mt-2 hidden h-10 w-7 text-primary lg:block"
-            >
-              <path
-                d="M18 4 C 6 16, 8 34, 22 46"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M14 44 L23 47 L22 38"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
           </div>
 
-          {/* Right: Golden Circle + Halftone Dots + 5 Workers */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="relative flex items-end justify-center lg:col-span-7"
+            className="flex items-end justify-center gap-2.5 sm:gap-3.5 lg:col-span-7 lg:justify-end"
           >
-            {/* Decorative halftone dots & sparks */}
-            <HalftoneDots
-              cols={7}
-              rows={3}
-              dotClass="bg-foreground/75"
-              className="absolute left-8 top-4 hidden sm:grid"
-            />
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 40 40"
-              className="absolute left-0 top-12 hidden size-8 -scale-x-100 text-primary sm:block"
-              fill="currentColor"
-            >
-              <path d="M7 14 L18 5 L15 12 Z" />
-              <path d="M12 22 L32 16 L28 23 Z" />
-              <path d="M9 29 L24 31 L20 36 Z" />
-            </svg>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 40 40"
-              className="absolute right-2 top-4 hidden size-8 text-primary sm:block"
-              fill="currentColor"
-            >
-              <path d="M7 14 L18 5 L15 12 Z" />
-              <path d="M12 22 L32 16 L28 23 Z" />
-              <path d="M9 29 L24 31 L20 36 Z" />
-            </svg>
-
-            {/* Golden circle backdrop */}
-            <div
-              aria-hidden="true"
-              className="absolute bottom-0 size-56 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28 sm:size-64"
-            />
-
-            <Image
-              src="/images/eligibility/team-sketch.png"
-              alt="Diverse Indian professionals eligible for DBC.AI"
-              width={1376}
-              height={710}
-              className="relative z-10 h-auto w-full max-w-[600px] object-contain"
-            />
+            {showcaseWorkers.map((worker) => (
+              <div
+                key={worker.alt}
+                className={`relative w-16 overflow-hidden rounded-full sm:w-24 md:w-26 ${worker.bg} ${worker.height} ${worker.offset} shadow-[0_14px_30px_rgba(91,76,245,0.2)]`}
+              >
+                <Image
+                  src={worker.src}
+                  alt={worker.alt}
+                  fill
+                  className="object-cover object-top pt-2 scale-105"
+                />
+              </div>
+            ))}
           </motion.div>
         </div>
 
-        {/* 4x3 Role Grid */}
+        {/* Clean Editorial 4x3 Role Grid */}
         <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {roles.map((role, idx) => (
             <motion.div
               key={role.title}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.3) }}
-              className="flex items-center gap-3.5 rounded-xl border border-border bg-[#FDFBF7] px-4 py-3 shadow-2xs transition-colors hover:border-primary/40"
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.025, 0.22) }}
+              className="group rounded-2xl border border-border/80 bg-white/75 p-5 backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/95 hover:shadow-[0_12px_30px_rgba(91,76,245,0.08)]"
             >
-              <div className="relative flex size-16 shrink-0 items-end justify-center">
-                <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#E100D6]/18 via-[#6D5DFC]/22 to-[#00C8FF]/28" />
-                <Image
-                  src={role.image}
-                  alt={role.title}
-                  width={160}
-                  height={160}
-                  className="relative z-10 h-[68px] w-[68px] rounded-b-full object-contain object-bottom"
-                />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-bold tracking-widest text-muted-foreground/80">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/40 transition-colors group-hover:bg-primary" />
               </div>
-              <div className="min-w-0">
-                <h3 className="text-sm font-bold text-foreground">
-                  {role.title}
-                </h3>
-                <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
-                  {role.description}
-                </p>
-              </div>
+              <h3 className="text-[15px] font-bold text-foreground">
+                {role.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                {role.description}
+              </p>
             </motion.div>
           ))}
 
-          {/* 12th Card: And Many More... */}
+          {/* 12th Card */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, delay: 0.32 }}
-            className="flex items-center gap-3.5 rounded-xl border border-border bg-[#FDFBF7] px-4 py-3 shadow-2xs transition-colors hover:border-primary/40"
+            transition={{ duration: 0.35, delay: 0.26 }}
+            className="flex flex-col justify-between rounded-2xl border border-dashed border-primary/40 bg-secondary/70 p-5 backdrop-blur-xs transition-all hover:border-primary hover:bg-secondary/90"
           >
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-xs">
-              <Plus className="size-7 stroke-[2.5]" />
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-foreground">
-                And Many More...
+            <div>
+              <p className="text-[11px] font-bold tracking-widest text-primary mb-3">
+                12+
+              </p>
+              <h3 className="text-[15px] font-bold text-foreground">
+                And Many More
               </h3>
-              <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
-                If you have a skill, you belong here.
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                If you have a practical skill, there is a place for you here.
               </p>
             </div>
+            <Link
+              href="/signup"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline underline-offset-4"
+            >
+              Register your skill
+              <ArrowRight className="size-3.5" />
+            </Link>
           </motion.div>
         </div>
 
-        {/* Bottom Centered Pill CTA */}
-        <FadeIn className="mt-10 flex justify-center">
+        <FadeIn className="mt-12 flex justify-center">
           <Link
             href="/signup"
-            className="inline-flex items-center gap-2 rounded-full border border-primary/70 bg-transparent px-7 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-dbc-gradient px-8 py-3 text-sm font-semibold text-white shadow-md transition-opacity hover:opacity-95"
           >
             Start Earning Today
             <ArrowRight className="size-4" />

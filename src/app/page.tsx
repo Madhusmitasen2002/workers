@@ -8,7 +8,7 @@ import { PayoutsFaqSection } from "@/components/home/payouts-faq-section";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-transparent text-foreground">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
