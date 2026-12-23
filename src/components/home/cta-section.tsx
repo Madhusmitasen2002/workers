@@ -50,7 +50,7 @@ export function CtaSection() {
               </div>
             </FadeIn>
 
-            {/* Right Real Worker Portrait matching HeroSection */}
+            {/* Right Flat Editorial Graphic matching FAQ style */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -58,14 +58,13 @@ export function CtaSection() {
               transition={{ duration: 0.5 }}
               className="relative flex items-end justify-center lg:col-span-5 lg:justify-end"
             >
-              <div className="relative h-72 w-56 overflow-hidden rounded-t-full bg-gradient-to-b from-[#6D5DFC] via-[#5B4CF5] to-[#00C8FF] shadow-[0_18px_40px_rgba(91,76,245,0.25)] sm:h-80 sm:w-64">
-                <Image
-                  src="/images/worker-delivery.png"
-                  alt="Smiling DBC.AI worker ready for shifts"
-                  fill
-                  className="object-cover object-top pt-4 scale-105"
-                />
-              </div>
+              <Image
+                src="/images/cta-workers-earning.png"
+                alt="Happy DBC.AI worker celebrating instant UPI earnings"
+                width={880}
+                height={787}
+                className="relative z-10 h-auto w-72 object-contain sm:w-80 lg:w-96"
+              />
             </motion.div>
           </div>
         </div>

@@ -37,7 +37,101 @@ const journeySteps = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border/70 bg-white/55 backdrop-blur-xs">
+    <footer className="relative overflow-hidden border-t border-border/70 bg-white/65 backdrop-blur-xs">
+      {/* Subtle DBC.AI Ambient Gradient Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 -bottom-24 size-72 rounded-full bg-[#E100D6]/8 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 -top-20 size-80 rounded-full bg-[#00C8FF]/10 blur-3xl"
+      />
+
+      {/* Fine Line-Art Background Shapes (Cardboard Boxes, Helmet, Wrench, Rupee Coin, Clipboard) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 360"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 size-full opacity-[0.22]"
+        fill="none"
+      >
+        <defs>
+          <linearGradient id="footerLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#E100D6" />
+            <stop offset="50%" stopColor="#6D5DFC" />
+            <stop offset="100%" stopColor="#00C8FF" />
+          </linearGradient>
+        </defs>
+
+        {/* Connecting Dashed Curves */}
+        <path
+          d="M-20 260 C 180 180, 320 310, 520 220 S 860 150, 1080 250 S 1320 190, 1460 230"
+          stroke="url(#footerLineGrad)"
+          strokeWidth="1.5"
+          strokeDasharray="6 6"
+        />
+        <path
+          d="M120 40 C 310 110, 480 20, 680 95 S 1060 30, 1280 110"
+          stroke="#6D5DFC"
+          strokeWidth="1.2"
+          strokeDasharray="4 6"
+          opacity="0.6"
+        />
+
+        {/* Stacked Cardboard Boxes (Bottom-Left) */}
+        <g transform="translate(36, 195) rotate(-8)" stroke="#6D5DFC" strokeWidth="1.6" strokeLinejoin="round">
+          <rect x="0" y="34" width="68" height="54" rx="4" />
+          <path d="M0 48 H68 M26 34 V48 M42 34 V48" />
+          <path d="M12 68 H28" strokeLinecap="round" />
+          {/* Top smaller box */}
+          <rect x="14" y="0" width="44" height="34" rx="3" />
+          <path d="M14 12 H58 M31 0 V12 M41 0 V12" />
+        </g>
+
+        {/* Safety Helmet Outline (Top-Left-Center) */}
+        <g transform="translate(390, 26) rotate(10)" stroke="#00A8E8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10 38 C10 18, 26 8, 42 8 C58 8, 74 18, 74 38" />
+          <path d="M4 38 H80 C82 38, 84 42, 80 44 H4 C0 42, 2 38, 4 38 Z" />
+          <path d="M42 8 V38 M28 13 L25 38 M56 13 L59 38" opacity="0.7" />
+        </g>
+
+        {/* Clipboard / Shift Checklist (Center) */}
+        <g transform="translate(650, 215) rotate(6)" stroke="#E100D6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="0" y="8" width="52" height="66" rx="6" />
+          <rect x="15" y="2" width="22" height="10" rx="3" />
+          <path d="M12 28 H40 M12 41 H40 M12 54 H30" />
+        </g>
+
+        {/* Wrench / Tool (Top-Center-Right) */}
+        <g transform="translate(860, 30) rotate(-22)" stroke="#6D5DFC" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 14 A12 12 0 1 0 32 28 L58 54 A6 6 0 0 0 66 46 L40 20 A12 12 0 0 0 18 14 Z" />
+          <circle cx="24" cy="22" r="4" />
+        </g>
+
+        {/* Cardboard Parcel Box (Right) */}
+        <g transform="translate(1285, 190) rotate(9)" stroke="#00A8E8" strokeWidth="1.6" strokeLinejoin="round">
+          <polygon points="36,0 72,18 36,36 0,18" />
+          <polygon points="0,18 36,36 36,76 0,58" />
+          <polygon points="72,18 36,36 36,76 72,58" />
+          <path d="M18 9 L54 27 M54 27 V42" />
+        </g>
+
+        {/* Rupee Coin + Sparkles (Top-Right) */}
+        <g transform="translate(1150, 34)" stroke="#E100D6" strokeWidth="1.5" strokeLinecap="round">
+          <circle cx="24" cy="24" r="20" />
+          <circle cx="24" cy="24" r="15" strokeDasharray="3 3" opacity="0.6" />
+          <path d="M18 16 H30 M18 21 H30 M23 16 C27 16, 28 24, 21 25 L29 33" />
+        </g>
+
+        {/* Subtle Geometric Sparkles & Dots */}
+        <circle cx="250" cy="140" r="3" fill="#00C8FF" />
+        <circle cx="560" cy="160" r="2.5" fill="#E100D6" />
+        <circle cx="1010" cy="195" r="3" fill="#6D5DFC" />
+        <path d="M1060 72 L1064 62 L1068 72 L1078 76 L1068 80 L1064 90 L1060 80 L1050 76 Z" stroke="#00A8E8" strokeWidth="1.2" />
+        <path d="M210 295 L213 288 L216 295 L223 298 L216 301 L213 308 L210 301 L203 298 Z" stroke="#6D5DFC" strokeWidth="1.2" />
+      </svg>
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
